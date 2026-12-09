@@ -52,6 +52,7 @@
 /* ---------- IMAGES ---------- */
 .shot { margin: 32px 0 0; }
 .shot img { width: 100%; height: auto; border-radius: 8px; }   /* whole image, its own shape, nothing behind it */
+.shot video { display: block; width: 100%; height: auto; border-radius: 8px; }   /* screen recordings (were GIFs) */
 .shot a { display: block; }             /* tap an image to open it full size */
 .shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .shot-cover { margin-top: 48px; }

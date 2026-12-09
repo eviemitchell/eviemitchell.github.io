@@ -189,6 +189,7 @@ if ("IntersectionObserver" in window) {
    Click a project screenshot or an about photo to see it big.
    Close with the × button, the Esc key, or a click on the dark background.
    Click the image itself to zoom to full size (and again to fit the screen).
+   Screen recordings link to an .mp4, so those open as a looping video instead.
    To change which images open, edit ZOOMABLE. */
 const ZOOMABLE = ".shot a, .photo img, .pic img";
 
@@ -198,6 +199,7 @@ viewer.setAttribute("aria-label", "Image viewer");
 viewer.innerHTML =
   '<div class="viewer-stage"><div class="viewer-frame">' +
     '<img class="viewer-image" alt="">' +
+    '<video class="viewer-image" loop muted playsinline hidden></video>' +
     // the × is drawn as two lines, so it's perfectly centered in its circle
     '<button class="viewer-close" type="button" aria-label="Close">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17"/></svg>' +
@@ -205,12 +207,22 @@ viewer.innerHTML =
   '</div></div>' +
   '<p class="viewer-caption"></p>';
 document.body.appendChild(viewer);
-const viewerImage = viewer.querySelector(".viewer-image");
+const viewerImage = viewer.querySelector("img.viewer-image");
+const viewerVideo = viewer.querySelector("video.viewer-image");
 const viewerCaption = viewer.querySelector(".viewer-caption");
 
 function openViewer(src, alt, caption) {
-  viewerImage.src = src;
-  viewerImage.alt = alt || "";
+  const isVideo = /\.mp4$/i.test(src);
+  viewerImage.hidden = isVideo;
+  viewerVideo.hidden = !isVideo;
+  if (isVideo) {
+    viewerVideo.src = src;
+    viewerVideo.setAttribute("aria-label", alt || "");
+    viewerVideo.play().catch(function () {});
+  } else {
+    viewerImage.src = src;
+    viewerImage.alt = alt || "";
+  }
   viewerCaption.textContent = caption || "";
   viewerCaption.hidden = !caption;
   viewer.classList.remove("is-zoomed");
@@ -221,7 +233,7 @@ viewer.querySelector(".viewer-close").addEventListener("click", function () {
   viewer.close();
 });
 viewer.addEventListener("click", function (event) {
-  if (event.target === viewerImage) {
+  if (event.target === viewerImage || event.target === viewerVideo) {
     viewer.classList.toggle("is-zoomed");   // click the image: zoom in or out
   } else if (!event.target.closest(".viewer-close")) {
     viewer.close();                          // click anywhere else: close
@@ -229,10 +241,13 @@ viewer.addEventListener("click", function (event) {
 });
 viewer.addEventListener("close", function () {
   viewerImage.removeAttribute("src");
+  viewerVideo.pause();
+  viewerVideo.removeAttribute("src");
+  viewerVideo.load();   // stop downloading it
 });
 
 document.querySelectorAll(ZOOMABLE).forEach(function (el) {
-  const img = el.tagName === "IMG" ? el : el.querySelector("img");
+  const img = el.tagName === "IMG" ? el : el.querySelector("img, video");
   if (!img) return;
   const figure = el.closest("figure");
   const figcaption = figure ? figure.querySelector("figcaption") : null;
@@ -242,7 +257,7 @@ document.querySelectorAll(ZOOMABLE).forEach(function (el) {
     event.preventDefault();
     // project images link to their full-size file; about photos use their own src
     const src = el.tagName === "A" ? el.getAttribute("href") : (img.currentSrc || img.src);
-    openViewer(src, img.alt, caption);
+    openViewer(src, img.alt || img.getAttribute("aria-label"), caption);
   }
   el.addEventListener("click", open);
 
@@ -255,6 +270,26 @@ document.querySelectorAll(ZOOMABLE).forEach(function (el) {
       if (event.key === "Enter" || event.key === " ") open(event);
     });
   }
+});
+
+
+/* ---------- C2. SCREEN RECORDINGS (<video> inside a .shot) ----------
+   These used to be GIFs. They're short looping videos now (far smaller files),
+   and like the old lazy GIFs they only download once you scroll near them.
+   They play while on screen and pause once scrolled away.
+   With "reduce motion" on, they stay on their first frame (the poster) until opened. */
+const reduceMotionSetting = window.matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll(".shot video").forEach(function (video) {
+  if (reduceMotionSetting.matches || !("IntersectionObserver" in window)) {
+    if (!reduceMotionSetting.matches) video.autoplay = true;
+    return;
+  }
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) video.play().catch(function () {});
+      else video.pause();
+    });
+  }, { rootMargin: "300px 0px" }).observe(video);
 });
 
 
