@@ -691,6 +691,8 @@ html:has(.viewer[open]) { overflow: hidden; }   /* the page stays put behind it 
   cursor: zoom-in;
 }
 
+.viewer-image[hidden] { display: none; }
+
 /* the round ×, just past the image's bottom-right corner */
 .viewer-close {
   position: absolute;
