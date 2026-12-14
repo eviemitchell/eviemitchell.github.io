@@ -425,6 +425,16 @@
 .prototype iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px; background: var(--bubble); }
 .prototype.is-phone iframe { aspect-ratio: 4 / 5; }
 
+/* small headings inside a section, like "Why we didn't ship it" */
+.case-section h3.subhead { margin: 56px 0 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.case-section h3.subhead + p { margin-top: 8px; }
+
+/* two-column comparison, like Model A vs. Model B */
+.compare-table { width: 100%; margin-top: 40px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.compare-table th, .compare-table td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: #3F3F3B; }
+.compare-table thead th { font-weight: 600; color: var(--ink); }
+.compare-table tbody th { width: 24%; font-weight: 500; color: var(--muted); }
+
 /* a quiet note, like a contribution or NDA note */
 .case-section .case-note {
   margin-top: 20px;
