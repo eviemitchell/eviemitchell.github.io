@@ -429,6 +429,19 @@
 .case-section h3.subhead { margin: 56px 0 0; font-size: 17px; font-weight: 600; color: var(--ink); }
 .case-section h3.subhead + p { margin-top: 8px; }
 
+/* roomier sections (Capturing the internal, Model exploration):
+   more space between text and the screens and recordings around it */
+.case-section.is-roomy .shot { margin-top: 48px; }
+.case-section.is-roomy .shot + p,
+.case-section.is-roomy .shot + .lead { margin-top: 48px; }
+.case-section.is-roomy h3.subhead { margin-top: 80px; }
+@media (max-width: 960px) {
+  .case-section.is-roomy .shot { margin-top: 36px; }
+  .case-section.is-roomy .shot + p,
+  .case-section.is-roomy .shot + .lead { margin-top: 36px; }
+  .case-section.is-roomy h3.subhead { margin-top: 56px; }
+}
+
 /* a quiet note, like a contribution or NDA note */
 .case-section .case-note {
   margin-top: 20px;
