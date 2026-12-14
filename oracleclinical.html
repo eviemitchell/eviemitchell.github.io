@@ -196,15 +196,11 @@
         </figure>
 
         <h3 class="subhead">Scrapped exploration: the bucket</h3>
-        <p>Listening to doctors describe how they build a note, I noticed something: <b>a note is really a collection of clues.</b> Every lab value, vitals trend, and line from an old visit is a piece of evidence that informs their medical decision-making. The narrative comes after.</p>
-        <p>So I explored a "bucket." A small module sits on the screen while the doctor investigates the chart. They drag anything into it: a single result, a section, even an entire page. Along the way they jot or dictate a few words of their own thinking. When they're done investigating, they hit <b>Generate</b>, and AI collates all those clues and thoughts into a narrative note.</p>
+        <p>Listening to doctors, I realized <b>a note is really a collection of clues</b>: a lab value, a vitals trend, a line from an old visit. So I explored a "bucket," a small module where doctors drop anything from the chart and jot or dictate quick thoughts as they investigate. When they're done, they hit <b>Generate</b>, and AI turns it all into a narrative note.</p>
+        <p>It was a little too much of a black box. Doctors are responsible for every word of the record, and here they couldn't see how the note came together. The side panel we chose keeps the same spirit, collecting clues as you go and letting AI shape the narrative, but the note stays in view and builds right in front of them.</p>
         <figure class="shot">
           <a href="clinical/bucket-generate.mp4"><video src="clinical/bucket-generate.mp4" poster="clinical/bucket-generate-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the bucket model. Chart content and a dictated thought are dropped into a small Clinical Note module, then Generate turns them into a narrative note, generated from vitals, results, and dictation." style="filter: drop-shadow(1px 1px 6px #D2D2DE);"></video></a>
         </figure>
-        <h3 class="subhead">Why we didn't ship it</h3>
-        <p>With our physicians, the bucket felt like a black box. Doctors put clues in one end and a finished note came out the other, with no view of how it got there. Since they're legally and medically responsible for every word of the record, they wanted more control and transparency than a single Generate button could give them.</p>
-        <h3 class="subhead">Where it lives on</h3>
-        <p>The idea didn't go away; it just needed a window. Add a little transparency, so doctors can "check in" on the note at any time as it builds, and you have the same core functionality as the bucket. The bucket's insight, collect clues first and let AI shape the narrative, is still at the heart of the shipped design.</p>
 
         <h3 class="subhead">From my model to the design system</h3>
         <p>The side panel ended up mattering beyond notes. The components team took my notes module and right-panel model and built it into our <b>action panel</b> component, one of the fundamental layouts across the EHR. They swapped the three floating modules for tabs in the bottom right, but otherwise the pattern was picked up as I designed it :)</p>
