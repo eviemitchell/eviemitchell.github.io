@@ -371,16 +371,16 @@
 
           <!-- Bucket -->
           <div class="bucket" id="bucket">
-            <div class="panel-head"><span class="panel-title">${'<span style="display:inline-flex;gap:10px;align-items:center">' + I("package-open", 24) + '<span class="u">Note bucket</span></span>'}</span><span class="tag" id="bk-tag">0 clues</span></div>
+            <div class="panel-head"><span class="panel-title">${'<span style="display:inline-flex;gap:10px;align-items:center">' + I("package-open", 24) + '<span class="u">Clinical Note</span></span>'}</span></div>
             <div class="bk-drop dropzone" id="bk-drop" data-drop="bucket">
-              <div class="bk-empty" id="bk-empty">${I("package-open", 40)}Drag anything from the chart here,<br>a result, a section or a whole page.</div>
+              <div class="bk-empty" id="bk-empty">${I("package-open", 40)}Collect information here.</div>
             </div>
             <div class="bk-input" id="bk-input">
               <span class="txt" id="bk-txt"></span>
               <span class="wave">${"<i></i>".repeat(9)}</span>
               <button class="mic" id="bk-mic" aria-label="Dictate">${I("mic", 22)}</button>
             </div>
-            <div class="bk-foot"><span class="bk-count" id="bk-count">Collect clues as you review the chart</span>
+            <div class="bk-foot"><span></span>
               <button class="generate" id="bk-gen" disabled>${I("sparkles", 22)} Generate</button></div>
             <div class="bk-busy"><div class="blackbox">${I("sparkles", 48)}</div><p>Generating your note…</p></div>
             <div class="bk-note" id="bk-note"></div>
@@ -648,9 +648,6 @@
     el.className = "clue" + (text ? " jot" : "");
     el.innerHTML = `<span class="ci">${I(c.icon, 22)}</span><div style="min-width:0"><div class="ct">${c.title}</div><div class="cs">${c.sub}</div></div>`;
     $("#bk-drop").appendChild(el);
-    const n = bucketClues.length;
-    $("#bk-tag").textContent = n + (n === 1 ? " clue" : " clues");
-    $("#bk-count").textContent = "Keep investigating, or generate when ready";
     $("#bk-gen").disabled = false;
   }
   let dictating = null;
@@ -681,7 +678,7 @@
     b.classList.add("busy");
     await sleep(speed(2200));
     b.classList.remove("busy");
-    $("#bk-note").innerHTML = `${noteHead("bk-close")}<div class="note-scroll" style="flex:1;overflow:hidden">${noteBody({ hpi: '<p id="gen-hpi" class="caret"></p><p class="attr" id="gen-attr" style="opacity:0;transition:opacity .4s">Generated from <span class="u">' + bucketClues.length + " clues in your bucket</span></p>" })}</div>${noteToolbar()}`;
+    $("#bk-note").innerHTML = `${noteHead("bk-close")}<div class="note-scroll" style="flex:1;overflow:hidden">${noteBody({ hpi: '<p id="gen-hpi" class="caret"></p><p class="attr" id="gen-attr" style="opacity:0;transition:opacity .4s">Generated from <span class="u">' + bucketClues.length + " items you collected</span></p>" })}</div>${noteToolbar()}`;
     b.classList.add("done");
     stage.classList.add("bk-expanded");
     await sleep(500);

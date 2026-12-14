@@ -17,7 +17,7 @@ Make the browser full screen (or use a window around 1600 × 940) before recordi
 | --- | --- | --- |
 | 1 | Model A: sticky note | Drag the Pulmonary Function Testing card onto the purple **Note** button in the nav. The chart scrims and the note drawer slides out with the result added to the HPI. Clicking the button alone also opens it; click the scrim or press Esc to close. |
 | 2 | Model B: action panel | Needs attention, Messages and Notes float in the right panel. Click the Notes module to expand it over the panel while the chart stays put. Once it's open you can drag the PFT card into the note. |
-| 3 | Bucket | Drag the summary header (the whole page), the PFT card, the vitals section or the Intake Assessment item into the bucket. Click the mic to dictate a thought, click it again to stop, then hit **Generate**. |
+| 3 | Bucket | Drag the summary header (the whole page), the PFT card, the vitals section or the Intake Assessment item into the Clinical Note module. Click the mic to dictate a thought, click it again to stop, then hit **Generate**. |
 | 4 | Evolution | Press P. The three floating modules collapse into the components team's tabbed action panel, with tabs in the bottom right. |
 
 ## Controls
