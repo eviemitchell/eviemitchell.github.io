@@ -286,7 +286,8 @@ document.querySelectorAll(".shot video").forEach(function (video) {
   }
   new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) video.play().catch(function () {});
+      // a video someone paused by clicking it stays paused
+      if (entry.isIntersecting) { if (!video.dataset.held) video.play().catch(function () {}); }
       else video.pause();
     });
   }, { rootMargin: "300px 0px" }).observe(video);
@@ -448,8 +449,8 @@ document.querySelectorAll(".motion").forEach(function (figure) {
 function videoPlayer(video) {
   const player = {
     isPaused: function () { return video.paused; },
-    play: function () { video.play().catch(function () {}); },
-    pause: function () { video.removeAttribute("autoplay"); video.pause(); },
+    play: function () { delete video.dataset.held; video.play().catch(function () {}); },
+    pause: function () { video.removeAttribute("autoplay"); video.dataset.held = "1"; video.pause(); },
     onChange: null
   };
   video.addEventListener("play", function () { if (player.onChange) player.onChange(); });
