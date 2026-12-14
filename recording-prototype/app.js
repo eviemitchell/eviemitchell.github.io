@@ -680,16 +680,17 @@
     b.classList.remove("busy");
     const hasPft = bucketClues.includes("pft");
     const gen = `
-      <div class="bloom-beside gen-block" id="gen-block">
-        <canvas class="bloom-strip" aria-hidden="true"></canvas>
-        <p>${GENERATED_HPI}</p>
-        ${hasPft ? `<div style="margin-top:8px">${resultsPiece()}</div>` : ""}
-        <p class="attr" style="margin-top:8px">Generated from <span class="u">vitals</span>, <span class="u">results</span>, and <span class="u">dictation</span></p>
+      <div class="gen-block" id="gen-block" style="display:flex;flex-direction:column;gap:8px">
+        <div class="ai-beside">
+          <span class="ai-strip" aria-hidden="true"></span>
+          <p>${GENERATED_HPI}</p>
+          ${hasPft ? `<div style="margin-top:4px">${resultsPiece()}</div>` : ""}
+        </div>
+        <p class="attr">Generated from <span class="u">vitals</span>, <span class="u">results</span>, and <span class="u">dictation</span></p>
       </div>`;
     $("#bk-note").innerHTML = `${noteHead("bk-close")}<div class="note-scroll" style="flex:1;overflow:hidden">${noteBody({ hpi: gen })}</div>${noteToolbar()}`;
     b.classList.add("done");
     stage.classList.add("bk-expanded");
-    if (window.startBloomStrips) window.startBloomStrips();
     await sleep(speed(1800));
   }
 
