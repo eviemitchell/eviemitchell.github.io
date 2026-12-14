@@ -214,7 +214,6 @@
         <figure class="shot">
           <a href="clinical/action-panel-evolution.mp4"><video src="clinical/action-panel-evolution.mp4" poster="clinical/action-panel-evolution-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the three floating modules in the right panel collapsing into the design system's action panel component, with tabs in the bottom right." style="filter: drop-shadow(1px 1px 6px #D2D2DE);"></video></a>
         </figure>
-        <p>It is the same panel you see holding the note throughout this case study.</p>
 
         <h3 class="subhead">Scrapped exploration: the bucket</h3>
         <p>Listening to doctors describe how they build a note, I noticed something: <b>a note is really a collection of clues.</b> Every lab value, vitals trend, and line from an old visit is a piece of evidence that informs their medical decision-making. The narrative comes after.</p>
@@ -283,9 +282,9 @@
         <p class="lead">AI can offer information, but the physician decides. <br> AI can draft notes, but the physician confirms.</p>
         -->
         <p class="lead">AI can draft, but the physician decides.</p>
-        <!-- the AI bloom (bloom.js) runs down the side of the principles, looping while on screen -->
-        <div class="bloom-beside">
-          <canvas class="bloom-strip" aria-hidden="true"></canvas>
+        <!-- the AI strip runs down the side of the principles, growing in when it scrolls into view -->
+        <div class="bloom-beside reveal">
+          <span class="ai-strip" aria-hidden="true"></span>
           <ol class="numbered">
             <li><span><strong>Nothing reaches the record without the physician.</strong> AI can select a template, draft portions of the note, and recommend relevant tests and results, but a note is only finalized after a physician's review and signature.</span></li>
             <li><span><strong>All information has traceable sourcing.</strong> Results and data pulled from the chart, or text from other notes or providers, keeps clear attribution and a link to the original record.</span></li>
@@ -428,6 +427,5 @@
 </div>
 
 <script src="script.js" defer></script>
-<script src="bloom.js" defer></script>
 </body>
 </html>
