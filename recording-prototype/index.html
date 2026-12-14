@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarity EHR · recording prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="hud" role="toolbar" aria-label="Recording controls">
+  <button data-scene="a" title="Model A: sticky note (1)">1 · Model A</button>
+  <button data-scene="b" title="Model B: action panel (2)">2 · Model B</button>
+  <button data-scene="bucket" title="Bucket (3)">3 · Bucket</button>
+  <button data-scene="evolve" title="Modules to tabbed panel (4)">4 · Evolution</button>
+  <span class="sep"></span>
+  <button id="hud-play" title="Autoplay this scene (P)">▶ Autoplay</button>
+  <button id="hud-reset" title="Reset scene (R)">↺ Reset</button>
+  <button id="hud-slow" title="Slow autoplay (S)">Slow</button>
+  <span class="sep"></span>
+  <button id="hud-hide" title="Hide this bar (H)">Hide bar</button>
+  <span class="kbd">H toggles</span>
+</div>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
