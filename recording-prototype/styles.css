@@ -403,3 +403,9 @@ body.clean #hud { display: none; }
 .tabbed .pane { display: none; flex: 1; min-height: 0; flex-direction: column; }
 .tabbed .pane.on { display: flex; }
 .tabbed .pane .mod-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+/* generated note: AI bloom strip beside the generated block, which slides in as one piece */
+.bloom-beside { position: relative; padding-left: 30px; display: flex; flex-direction: column; gap: 8px; }
+.bloom-strip { position: absolute; top: 0; bottom: 0; left: -4px; width: 26px; height: 100%; }
+.gen-block { animation: slidein .7s var(--ease) both; }
+@keyframes slidein { from { opacity: 0; transform: translateY(18px); } }

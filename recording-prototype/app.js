@@ -678,25 +678,19 @@
     b.classList.add("busy");
     await sleep(speed(2200));
     b.classList.remove("busy");
-    $("#bk-note").innerHTML = `${noteHead("bk-close")}<div class="note-scroll" style="flex:1;overflow:hidden">${noteBody({ hpi: '<p id="gen-hpi" class="caret"></p><p class="attr" id="gen-attr" style="opacity:0;transition:opacity .4s">Generated from <span class="u">' + bucketClues.length + " items you collected</span></p>" })}</div>${noteToolbar()}`;
+    const hasPft = bucketClues.includes("pft");
+    const gen = `
+      <div class="bloom-beside gen-block" id="gen-block">
+        <canvas class="bloom-strip" aria-hidden="true"></canvas>
+        <p>${GENERATED_HPI}</p>
+        ${hasPft ? `<div style="margin-top:8px">${resultsPiece()}</div>` : ""}
+        <p class="attr" style="margin-top:8px">Generated from <span class="u">vitals</span>, <span class="u">results</span>, and <span class="u">dictation</span></p>
+      </div>`;
+    $("#bk-note").innerHTML = `${noteHead("bk-close")}<div class="note-scroll" style="flex:1;overflow:hidden">${noteBody({ hpi: gen })}</div>${noteToolbar()}`;
     b.classList.add("done");
     stage.classList.add("bk-expanded");
-    await sleep(500);
-    const p = $("#gen-hpi");
-    const words = GENERATED_HPI.split(" ");
-    for (let i = 0; i < words.length; i++) {
-      if (!p.isConnected) return;
-      p.textContent += (i ? " " : "") + words[i];
-      await sleep(speed(55));
-    }
-    p.classList.remove("caret");
-    $("#gen-attr").style.opacity = "1";
-    if (bucketClues.includes("pft")) {
-      const blk = document.createElement("div");
-      blk.className = "grow-in";
-      blk.innerHTML = resultsPiece({ attr: false });
-      $("#gen-attr").insertAdjacentElement("beforebegin", blk);
-    }
+    if (window.startBloomStrips) window.startBloomStrips();
+    await sleep(speed(1800));
   }
 
   /* ---------------- wiring ---------------- */
