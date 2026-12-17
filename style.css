@@ -143,8 +143,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   clip-path: polygon(0 0, 100% 0, 65% 100%);
 }
 
-/* THOUGHT CLOUD: a section with data-thought="..." (the about section) turns the
-   bubble into a cloud, with its emojis bobbing inside. */
+/* THOUGHT BUBBLE: a section with data-thought="..." (the about section) shows
+   its emojis bobbing in the bubble, with three thought dots in place of the tail. */
 .bubble-thought { display: none; margin: 0; white-space: nowrap; }
 .bubble.is-thought .bubble-prefix,
 .bubble.is-thought .bubble-word { display: none; }
@@ -156,34 +156,15 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   0%, 100% { transform: translateY(3px) rotate(-5deg); }
   50%      { transform: translateY(-5px) rotate(5deg); }
 }
-.bubble.is-thought { padding: 18px 28px; border-radius: 48px; }
-/* the cloud's puffy edge: overlapping circles around the bubble */
-.bubble.is-thought::before {
-  content: "";
-  position: absolute;
-  inset: -18px -16px;
-  z-index: -1;
-  background:
-    radial-gradient(circle 26px at 18% 26px, var(--bubble) 98%, transparent),
-    radial-gradient(circle 30px at 40% 30px, var(--bubble) 98%, transparent),
-    radial-gradient(circle 28px at 62% 28px, var(--bubble) 98%, transparent),
-    radial-gradient(circle 26px at 83% 28px, var(--bubble) 98%, transparent),
-    radial-gradient(circle 32px at 32px 50%, var(--bubble) 98%, transparent),
-    radial-gradient(circle 32px at calc(100% - 32px) 50%, var(--bubble) 98%, transparent),
-    radial-gradient(circle 26px at 22% calc(100% - 26px), var(--bubble) 98%, transparent),
-    radial-gradient(circle 30px at 46% calc(100% - 30px), var(--bubble) 98%, transparent),
-    radial-gradient(circle 26px at 70% calc(100% - 26px), var(--bubble) 98%, transparent),
-    radial-gradient(circle 24px at 88% calc(100% - 26px), var(--bubble) 98%, transparent);
-}
-/* the tail becomes two little thought puffs trailing toward her head */
+/* the tail becomes three dots, growing toward the bubble, so it reads as a thought */
 .bubble.is-thought::after {
   left: 150px;
-  bottom: -30px;
-  width: 18px;
-  height: 18px;
+  bottom: -24px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   clip-path: none;
-  box-shadow: 18px 26px 0 -4px var(--bubble);
+  box-shadow: 13px 17px 0 -2px var(--bubble), 23px 31px 0 -4px var(--bubble);
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble-thought span { animation: none; }
@@ -207,7 +188,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .drawing {
   position: absolute;
   left: 34px;
-  top: 150px;
+  top: 118px;
   width: 250px;
 }
 .drawing img { position: relative; width: 250px; height: 366px; }
@@ -537,8 +518,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
   }
   .bubble.is-visible { max-height: 90px; padding: 4px 0 12px; }
-  .bubble::after, .bubble.is-thought::before { display: none; }
-  .bubble.is-thought { padding: 4px 0 12px; border-radius: 0; }
+  .bubble::after { display: none; }
   .bubble.is-thought .bubble-thought { font-size: 22px; gap: 8px; }
 
   .bubble-avatar {
