@@ -74,9 +74,15 @@ function activate(section) {
   wordText.classList.add("is-swapping");
   if (morphing) bubble.classList.add("is-morphing");   // everything inside swipes down and out
   setTimeout(function () {
-    prefixText.textContent = section.dataset.prefix || DEFAULT_PREFIX;
-    wordText.textContent = word;
-    if (morphing) morph(toThought);
+    resize(function () {
+      prefixText.textContent = section.dataset.prefix || DEFAULT_PREFIX;
+      wordText.textContent = word;
+      if (morphing) {
+        bubble.classList.toggle("is-thought", toThought);
+        bubble.classList.toggle("is-unthinking", !toThought);
+        syncDoodles();
+      }
+    }, morphing);
     wordText.classList.remove("is-swapping");
     bubble.classList.remove("is-morphing");
   }, morphing ? 240 : 150);   // a bit longer when the shape changes, so the words visibly leave first
@@ -84,23 +90,28 @@ function activate(section) {
   playSparkle();
 }
 
-// Grow or shrink the bubble between the speech bubble and the thought cloud:
-// measure it before and after the switch, then animate between the two sizes.
-function morph(toThought) {
+// Change what's in the bubble and animate its size from the old to the new:
+// measure it before and after the change, then tween between the two. Slow and
+// bouncy when it turns into (or out of) the thought cloud, quicker for a new word.
+// A new change always starts from wherever the last one had got to.
+let sizeAnim = null;
+function resize(change, morphing) {
   const before = bubble.getBoundingClientRect();
   const marginBefore = getComputedStyle(bubble).marginTop;
-  bubble.classList.toggle("is-thought", toThought);
-  bubble.classList.toggle("is-unthinking", !toThought);
-  syncDoodles();
+  if (sizeAnim) sizeAnim.cancel();
+  change();
   // phones (the bar just swaps) and reduced motion: no size animation
   if (window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches) return;
   const after = bubble.getBoundingClientRect();
   const marginAfter = getComputedStyle(bubble).marginTop;
+  if (before.width === after.width && before.height === after.height) return;
   // the margin moves with the size, so the bottom of the bubble stays in place
-  bubble.animate([
+  sizeAnim = bubble.animate([
     { width: before.width + "px", height: before.height + "px", minWidth: 0, marginTop: marginBefore },
     { width: after.width + "px", height: after.height + "px", minWidth: 0, marginTop: marginAfter }
-  ], { duration: 750, easing: "cubic-bezier(.3, 1.45, .5, 1)" });   // slow, with a little bounce
+  ], morphing
+    ? { duration: 750, easing: "cubic-bezier(.3, 1.45, .5, 1)" }
+    : { duration: 380, easing: "cubic-bezier(.3, 1.3, .5, 1)" });
 }
 
 // Line the doodles' tilt up with the self-portrait GIF: both flip every 540ms,
