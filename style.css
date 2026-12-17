@@ -151,10 +151,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble.is-thought .bubble-thought { display: block; }
 /* the doodles are scattered around the cloud (positions are % of the cloud's box) */
 .bubble.is-thought .bubble-thought .doodle { position: absolute; }
-.bubble-thought .doodle:nth-child(1) { left: 33%; top: 18%; }
-.bubble-thought .doodle:nth-child(2) { left: 17.75%; top: 66%; }
-.bubble-thought .doodle:nth-child(3) { left: 40%; top: 46%; }
-.bubble-thought .doodle:nth-child(4) { left: 62%; top: 68%; }
+.bubble-thought .doodle:nth-child(1) { left: 35%; top: 12%; width: 40px; height: 40px; }   /* climbing */
+.bubble-thought .doodle:nth-child(2) { left: 25%; top: 52%; width: 32px; height: 32px; }   /* pencil */
+.bubble-thought .doodle:nth-child(3) { left: 45%; top: 36%; width: 40px; height: 40px; }   /* snowboarding */
+.bubble-thought .doodle:nth-child(4) { left: 63%; top: 50%; width: 34px; height: 34px; }   /* cat */
 .bubble-thought .doodle { display: block; width: 30px; height: 30px; overflow: visible; animation: tilt 1.08s step-end infinite; }
 .bubble-thought .doodle g { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -168,7 +168,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
    sitting on a long, gently rounded oval base. Drawn as a mask over the bubble color. */
 .bubble.is-thought {
   isolation: isolate;
-  height: 112px;
+  z-index: 1;   /* the small dot sits over the top of the drawing's hair */
+  width: 256px;
+  min-width: 0;
+  height: 124px;
+  margin-top: -24px;   /* a little taller than the speech bubble, so it sits a bit higher */
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -179,18 +183,19 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   inset: 0;
   z-index: -1;
   background: var(--bubble);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 106 C0 96 10 91 22 91 C24 78 44 70 56 77 C56 30 90 0 127 0 C160 0 176 25 178 51 C195 38 225 45 231 72 C240 68 250 78 247 88 C275 89 300 90 300 97 C300 106 250 116 150 120 C60 122 0 116 0 106 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 106 C0 96 10 91 22 91 C24 78 44 70 56 77 C56 30 90 0 127 0 C160 0 176 25 178 51 C195 38 225 45 231 72 C240 68 250 78 247 88 C275 89 300 90 300 97 C300 106 250 116 150 120 C60 122 0 116 0 106 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 98 C0 92 2 88 32 86 C30 74 48 68 62 75 C64 30 100 0 134 0 C172 0 196 20 199 54 C212 38 250 44 258 75 C266 70 278 74 277 91 C292 90 300 94 300 98 C300 108 280 113 150 118 C40 118 0 112 0 98 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 98 C0 92 2 88 32 86 C30 74 48 68 62 75 C64 30 100 0 134 0 C172 0 196 20 199 54 C212 38 250 44 258 75 C266 70 278 74 277 91 C292 90 300 94 300 98 C300 108 280 113 150 118 C40 118 0 112 0 98 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
-/* the tail becomes two dots, growing toward the bubble, so it reads as a thought */
+/* the tail becomes a little puff and a small dot (from Evie's sketch), so it reads as a thought */
 .bubble.is-thought::after {
-  left: 150px;
-  bottom: -20px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  left: 60%;
+  top: calc(100% + 8px);
+  bottom: auto;
+  width: 42px;
+  height: 34px;
   clip-path: none;
-  box-shadow: 14px 20px 0 -3px var(--bubble);   /* the second, smaller dot */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 34'%3E%3Cpath d='M4 18 C0 18 0 11 5 10 C4 4 11 1 15 5 C18 0 27 2 26 9 C30 11 29 19 24 19 C20 22 15 21 13 19 C10 22 5 21 4 18 Z'/%3E%3Cellipse cx='35' cy='29' rx='5' ry='3.5'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 34'%3E%3Cpath d='M4 18 C0 18 0 11 5 10 C4 4 11 1 15 5 C18 0 27 2 26 9 C30 11 29 19 24 19 C20 22 15 21 13 19 C10 22 5 21 4 18 Z'/%3E%3Cellipse cx='35' cy='29' rx='5' ry='3.5'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble-thought .doodle { animation: none; }
@@ -547,9 +552,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .bubble::after { display: none; }
   .bubble.is-thought::before { display: none; }
   .bubble.is-thought { padding: 4px 0 12px; }
-  .bubble.is-thought { height: auto; }
+  .bubble.is-thought { width: auto; height: auto; margin-top: 0; }
   .bubble.is-thought .bubble-thought { display: flex; gap: 10px; }
-  .bubble.is-thought .bubble-thought .doodle { position: static; width: 24px; height: 24px; }
+  .bubble.is-thought .bubble-thought .doodle { position: static; width: 24px !important; height: 24px !important; }
 
   .bubble-avatar {
     display: block;
