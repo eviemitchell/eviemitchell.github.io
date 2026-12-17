@@ -15,7 +15,7 @@
   --ink: #1C1C1A;         /* main text */
   --muted: #66665F;       /* secondary text (dates, captions) */
   --line: #EAE9E4;        /* thin divider lines */
-  --bubble: #F3F1F8;      /* speech bubbles and question boxes (subtle lavender) */
+  --bubble: #E2E2EA;      /* speech bubbles and question boxes (cool gray, like the drawing's hair and skirt) */
   --accent: #6B54D3;      /* purple: every drawing, chart, sparkle, and link hover */
   --sparkle: var(--accent);
   --box-hover: #F3F1F8;   /* tint behind a boxed project card on hover (experiment) */
@@ -148,13 +148,14 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble-thought { display: none; margin: 0; white-space: nowrap; }
 .bubble.is-thought .bubble-prefix,
 .bubble.is-thought .bubble-word { display: none; }
-.bubble.is-thought .bubble-thought { display: flex; gap: 10px; font-size: 30px; line-height: 1.4; }
-.bubble-thought span { display: inline-block; animation: float 3s ease-in-out infinite; }
-.bubble-thought span:nth-child(2n) { animation-delay: -1s; }
-.bubble-thought span:nth-child(3n) { animation-delay: -2s; }
+.bubble.is-thought .bubble-thought { display: flex; justify-content: center; gap: 12px; font-size: 22px; line-height: 1.5; }
+.bubble-thought span { display: inline-block; animation: float 1.8s ease-in-out infinite; }
+.bubble-thought span:nth-child(2) { animation-delay: -0.45s; }
+.bubble-thought span:nth-child(3) { animation-delay: -0.9s; }
+.bubble-thought span:nth-child(4) { animation-delay: -1.35s; }
 @keyframes float {
-  0%, 100% { transform: translateY(3px) rotate(-5deg); }
-  50%      { transform: translateY(-5px) rotate(5deg); }
+  0%, 100% { transform: translateY(1px) rotate(-3deg); }
+  50%      { transform: translateY(-2px) rotate(3deg); }
 }
 /* the tail becomes three dots, growing toward the bubble, so it reads as a thought */
 .bubble.is-thought::after {
@@ -519,7 +520,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   }
   .bubble.is-visible { max-height: 90px; padding: 4px 0 12px; }
   .bubble::after { display: none; }
-  .bubble.is-thought .bubble-thought { font-size: 22px; gap: 8px; }
+  .bubble.is-thought .bubble-thought { font-size: 18px; gap: 10px; }
 
   .bubble-avatar {
     display: block;
