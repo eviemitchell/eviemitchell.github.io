@@ -230,12 +230,10 @@ function openViewer(src, alt, caption) {
   viewer.showModal();
 }
 
-/* Pages with <body data-zoom="half"> zoom images to twice the screen's width,
-   so about half the image fits across the screen at once (never past the
-   image's own size, so it stays sharp). Other pages zoom to full size. */
+/* Zoomed images are twice the screen's width, so about half the image fits
+   across the screen at once (never past the image's own size, so it stays sharp). */
 function sizeZoom() {
-  const half = document.body.dataset.zoom === "half";
-  if (half && viewer.classList.contains("is-zoomed") && !viewerImage.hidden) {
+  if (viewer.classList.contains("is-zoomed") && !viewerImage.hidden) {
     const natural = viewerImage.naturalWidth || Infinity;
     viewerImage.style.width = Math.min(window.innerWidth * 2, natural) + "px";
   } else {
