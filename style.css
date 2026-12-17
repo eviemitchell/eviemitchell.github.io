@@ -258,8 +258,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   width: 250px;
   transition: top 0.35s ease;
 }
-/* the thought cloud is taller than the speech bubble, so the drawing moves down to make room */
-.rail:has(.bubble.is-thought) .drawing { top: 140px; }
+/* once the bubble shows (first project onward) the drawing slides down once, far enough
+   that the taller thought cloud also fits, then stays put */
+.rail:has(.bubble.is-visible) .drawing { top: 140px; }
 .drawing img { position: relative; width: 250px; height: 366px; }
 
 /* the chair drawn under the doodle */
