@@ -66,18 +66,38 @@ function activate(section) {
 
   bubble.classList.add("is-visible");
 
+  // a section with data-thought shows the thought cloud of doodles instead of words
+  const toThought = "thought" in section.dataset;
+  const morphing = toThought !== bubble.classList.contains("is-thought");
+
   // Fade the old word out, swap the text, fade the new word in.
   wordText.classList.add("is-swapping");
+  if (morphing) bubble.classList.add("is-morphing");   // everything inside swipes down and out
   setTimeout(function () {
     prefixText.textContent = section.dataset.prefix || DEFAULT_PREFIX;
     wordText.textContent = word;
-    // a section with data-thought shows the thought cloud of doodles instead of words
-    bubble.classList.toggle("is-thought", "thought" in section.dataset);
-    syncDoodles();
+    if (morphing) morph(toThought);
     wordText.classList.remove("is-swapping");
+    bubble.classList.remove("is-morphing");
   }, 150);
 
   playSparkle();
+}
+
+// Grow or shrink the bubble between the speech bubble and the thought cloud:
+// measure it before and after the switch, then animate between the two sizes.
+function morph(toThought) {
+  const before = bubble.getBoundingClientRect();
+  bubble.classList.toggle("is-thought", toThought);
+  bubble.classList.toggle("is-unthinking", !toThought);
+  syncDoodles();
+  // phones (the bar just swaps) and reduced motion: no size animation
+  if (window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches) return;
+  const after = bubble.getBoundingClientRect();
+  bubble.animate([
+    { width: before.width + "px", height: before.height + "px", minWidth: 0 },
+    { width: after.width + "px", height: after.height + "px", minWidth: 0 }
+  ], { duration: 420, easing: "cubic-bezier(.2, 1.15, .4, 1)" });
 }
 
 // Line the doodles' tilt up with the self-portrait GIF: both flip every 540ms,

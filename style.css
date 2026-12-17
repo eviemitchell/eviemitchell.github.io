@@ -127,9 +127,33 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   opacity: 0;
   transform: translateY(10px) scale(0.94);
   transform-origin: 30% 100%;
-  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(.2, 1.4, .4, 1);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(.2, 1.4, .4, 1),
+              background-color 0.3s ease, border-radius 0.3s ease;
+  isolation: isolate;
+  z-index: 1;   /* the tail and thought dots sit over the top of the drawing */
 }
 .bubble.is-visible { opacity: 1; transform: none; }
+
+/* SPEECH BUBBLE <-> THOUGHT CLOUD (about section): the words swipe down and out,
+   the bubble grows into the cloud (script.js animates its size), and the doodles
+   swipe up and in. Scrolling back up does the same in reverse. */
+.bubble-prefix,
+.bubble-thought { transition: opacity 0.15s ease, transform 0.15s ease; }
+.bubble.is-morphing .bubble-prefix,
+.bubble.is-morphing .bubble-word,
+.bubble.is-morphing .bubble-thought { opacity: 0; transform: translateY(12px); }
+.bubble.is-thought .bubble-thought,
+.bubble.is-unthinking .bubble-prefix,
+.bubble.is-unthinking .bubble-word { animation: swipe-in 0.35s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes swipe-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+/* the tail pops back in after the shape changes */
+.bubble.is-thought::after { animation: tail-in 0.3s 0.15s ease both; }
+.bubble.is-unthinking::after { animation: tail-in-again 0.3s 0.15s ease both; }
+@keyframes tail-in { from { opacity: 0; transform: scale(0.5); } }
+@keyframes tail-in-again { from { opacity: 0; transform: scale(0.5); } }
 
 /* the little tail of the speech bubble */
 .bubble::after {
@@ -148,7 +172,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble-thought { display: none; margin: 0; white-space: nowrap; }
 .bubble.is-thought .bubble-prefix,
 .bubble.is-thought .bubble-word { display: none; }
-.bubble.is-thought .bubble-thought { display: block; }
+.bubble.is-thought .bubble-thought { display: block; position: absolute; inset: 0; }   /* the doodles' positions are % of the cloud */
 /* the doodles are scattered around the cloud (positions are % of the cloud's box) */
 .bubble.is-thought .bubble-thought .doodle { position: absolute; }
 .bubble-thought .doodle:nth-child(1) { left: 36%; top: 22%; width: 34px; height: 34px; }   /* climbing */
@@ -167,24 +191,26 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* the cloud shape (from Evie's sketch): a big dome, smaller puffs either side,
    sitting on a long, gently rounded oval base. Drawn as a mask over the bubble color. */
 .bubble.is-thought {
-  isolation: isolate;
-  z-index: 1;   /* the small dot sits over the top of the drawing's hair */
   width: 256px;
   min-width: 0;
   height: 124px;
   padding: 0;
-  border-radius: 0;
   background: transparent;
 }
-.bubble.is-thought::before {
+.bubble::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--bubble);
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: 50% 100%;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(.2, 1.3, .4, 1);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 98 C0 92 2 88 32 86 C30 74 48 68 62 75 C64 30 100 0 134 0 C172 0 196 20 199 54 C212 38 250 44 258 75 C266 70 278 74 277 91 C292 90 300 94 300 98 C300 108 280 113 150 118 C40 118 0 112 0 98 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 98 C0 92 2 88 32 86 C30 74 48 68 62 75 C64 30 100 0 134 0 C172 0 196 20 199 54 C212 38 250 44 258 75 C266 70 278 74 277 91 C292 90 300 94 300 98 C300 108 280 113 150 118 C40 118 0 112 0 98 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
+.bubble.is-thought::before { opacity: 1; transform: none; }
 /* the tail becomes a little puff and a small dot (from Evie's sketch), so it reads as a thought */
 .bubble.is-thought::after {
   left: 60%;
@@ -198,6 +224,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble-thought .doodle { animation: none; }
+  .bubble.is-thought .bubble-thought, .bubble.is-unthinking .bubble-prefix, .bubble.is-unthinking .bubble-word,
+  .bubble.is-thought::after, .bubble.is-unthinking::after { animation: none; }
 }
 
 .bubble-prefix { margin: 0; font-size: 15px; color: var(--muted); }
@@ -552,10 +580,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   }
   .bubble.is-visible { max-height: 90px; padding: 4px 0 12px; }
   .bubble::after { display: none; }
-  .bubble.is-thought::before { display: none; }
+  .bubble::before { display: none; }
   .bubble.is-thought { padding: 4px 0 12px; }
   .bubble.is-thought { width: auto; height: auto; }
-  .bubble.is-thought .bubble-thought { display: flex; gap: 10px; }
+  .bubble.is-thought .bubble-thought { display: flex; gap: 10px; position: static; }
   .bubble.is-thought .bubble-thought .doodle { position: static; width: 24px !important; height: 24px !important; }
 
   .bubble-avatar {
