@@ -143,26 +143,26 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   clip-path: polygon(0 0, 100% 0, 65% 100%);
 }
 
-/* THOUGHT BUBBLE: a section with data-thought="..." (the about section) shows
-   its emojis bobbing in the bubble, with three thought dots in place of the tail. */
+/* THOUGHT BUBBLE: a section with data-thought (the about section) shows the
+   little doodles in a cloud, with two thought dots in place of the tail. */
 .bubble-thought { display: none; margin: 0; white-space: nowrap; }
 .bubble.is-thought .bubble-prefix,
 .bubble.is-thought .bubble-word { display: none; }
 .bubble.is-thought .bubble-thought { display: block; }
-/* the emojis are scattered around the cloud (positions are % of the cloud's box) */
+/* the doodles are scattered around the cloud (positions are % of the cloud's box) */
 .bubble.is-thought .bubble-thought .doodle { position: absolute; }
 .bubble-thought .doodle:nth-child(1) { left: 33%; top: 18%; }
 .bubble-thought .doodle:nth-child(2) { left: 17.75%; top: 60%; }
-.bubble-thought .doodle:nth-child(3) { left: 44.5%; top: 46%; }
-.bubble-thought .doodle:nth-child(4) { left: 69.5%; top: 70%; }
-.bubble-thought .doodle { display: block; width: 30px; height: 30px; overflow: visible; animation: float 1.8s ease-in-out infinite; }
+.bubble-thought .doodle:nth-child(3) { left: 40%; top: 46%; }
+.bubble-thought .doodle:nth-child(4) { left: 62%; top: 68%; }
+.bubble-thought .doodle { display: block; width: 30px; height: 30px; overflow: visible; animation: tilt 1.08s step-end infinite; }
 .bubble-thought .doodle g { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
-.bubble-thought .doodle:nth-child(2) { animation-delay: -0.45s; }
-.bubble-thought .doodle:nth-child(3) { animation-delay: -0.9s; }
-.bubble-thought .doodle:nth-child(4) { animation-delay: -1.35s; }
-@keyframes float {
-  0%, 100% { transform: translateY(1px) rotate(-3deg); }
-  50%      { transform: translateY(-2px) rotate(3deg); }
+
+/* /tilt/tilt/: two frames of 540ms, the same beat as the self-portrait GIF
+   (script.js lines the start up with the GIF) */
+@keyframes tilt {
+  0%   { transform: rotate(-7deg); }
+  50%, 100% { transform: rotate(7deg); }
 }
 /* the cloud shape (from Evie's sketch): a big dome on the left, smaller puffs
    to the right, and a flat bottom. Drawn as a mask over the bubble color. */

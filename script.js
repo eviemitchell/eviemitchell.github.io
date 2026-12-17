@@ -73,10 +73,24 @@ function activate(section) {
     wordText.textContent = word;
     // a section with data-thought shows the thought cloud of doodles instead of words
     bubble.classList.toggle("is-thought", "thought" in section.dataset);
+    syncDoodles();
     wordText.classList.remove("is-swapping");
   }, 150);
 
   playSparkle();
+}
+
+// Line the doodles' tilt up with the self-portrait GIF: both flip every 540ms,
+// and the GIF started playing when it finished loading.
+const GIF_LOOP = 1080;
+function syncDoodles() {
+  const gif = document.querySelector(".drawing img");
+  const entry = gif && performance.getEntriesByName(gif.currentSrc || gif.src)[0];
+  const start = entry ? entry.responseEnd : 0;
+  const offset = (performance.now() - start) % GIF_LOOP;
+  document.querySelectorAll(".bubble-thought .doodle").forEach(function (doodle) {
+    doodle.style.animationDelay = -offset + "ms";
+  });
 }
 
 // Find the last section whose top has passed 45% of the way down the screen.
