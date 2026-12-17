@@ -18,7 +18,7 @@
   --bubble: #EBEAF1;      /* speech bubbles, question boxes, and the highlighted project (soft cool lavender-gray) */
   --accent: #6B54D3;      /* purple: every drawing, chart, sparkle, and link hover */
   --sparkle: var(--accent);
-  --box-hover: #F3F1F9;   /* tint behind the highlighted project card: a touch lighter and more lavender than the bubble */
+  --box-hover: #F3F1F8;   /* tint behind the highlighted project card (a touch lighter and more lavender than the bubble) */
 
   /* layout */
   --column: 560px;        /* width of the main text column */
