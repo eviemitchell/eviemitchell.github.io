@@ -79,7 +79,7 @@ function activate(section) {
     if (morphing) morph(toThought);
     wordText.classList.remove("is-swapping");
     bubble.classList.remove("is-morphing");
-  }, 150);
+  }, morphing ? 240 : 150);   // a bit longer when the shape changes, so the words visibly leave first
 
   playSparkle();
 }
@@ -97,7 +97,7 @@ function morph(toThought) {
   bubble.animate([
     { width: before.width + "px", height: before.height + "px", minWidth: 0 },
     { width: after.width + "px", height: after.height + "px", minWidth: 0 }
-  ], { duration: 420, easing: "cubic-bezier(.2, 1.15, .4, 1)" });
+  ], { duration: 750, easing: "cubic-bezier(.3, 1.45, .5, 1)" });   // slow, with a little bounce
 }
 
 // Line the doodles' tilt up with the self-portrait GIF: both flip every 540ms,
@@ -108,8 +108,9 @@ function syncDoodles() {
   const entry = gif && performance.getEntriesByName(gif.currentSrc || gif.src)[0];
   const start = entry ? entry.responseEnd : 0;
   const offset = (performance.now() - start) % GIF_LOOP;
-  document.querySelectorAll(".bubble-thought .doodle").forEach(function (doodle) {
-    doodle.style.animationDelay = -offset + "ms";
+  // two delays: the tilt (in step with the GIF), then the swipe-in, one doodle after another
+  document.querySelectorAll(".bubble-thought .doodle").forEach(function (doodle, i) {
+    doodle.style.animationDelay = -offset + "ms, " + (200 + i * 90) + "ms";
   });
 }
 

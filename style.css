@@ -128,7 +128,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   transform: translateY(10px) scale(0.94);
   transform-origin: 30% 100%;
   transition: opacity 0.3s ease, transform 0.45s cubic-bezier(.2, 1.4, .4, 1),
-              background-color 0.3s ease, border-radius 0.3s ease;
+              background-color 0.45s ease, border-radius 0.45s ease;
   isolation: isolate;
   z-index: 1;   /* the tail and thought dots sit over the top of the drawing */
 }
@@ -138,22 +138,28 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
    the bubble grows into the cloud (script.js animates its size), and the doodles
    swipe up and in. Scrolling back up does the same in reverse. */
 .bubble-prefix,
-.bubble-thought { transition: opacity 0.15s ease, transform 0.15s ease; }
+.bubble-thought { transition: opacity 0.22s ease, transform 0.22s ease-in; }
 .bubble.is-morphing .bubble-prefix,
 .bubble.is-morphing .bubble-word,
-.bubble.is-morphing .bubble-thought { opacity: 0; transform: translateY(12px); }
-.bubble.is-thought .bubble-thought,
-.bubble.is-unthinking .bubble-prefix,
-.bubble.is-unthinking .bubble-word { animation: swipe-in 0.35s cubic-bezier(.2, .9, .3, 1) both; }
+.bubble.is-morphing .bubble-thought { opacity: 0; transform: translateY(20px); transition: opacity 0.22s ease, transform 0.22s ease-in; }
+/* words coming back: prefix first, then the big word */
+.bubble.is-unthinking .bubble-prefix { animation: swipe-in 0.6s 0.1s cubic-bezier(.3, 1.6, .5, 1) both; }
+.bubble.is-unthinking .bubble-word { animation: swipe-in 0.6s 0.2s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes swipe-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: none; }
 }
-/* the tail pops back in after the shape changes */
-.bubble.is-thought::after { animation: tail-in 0.3s 0.15s ease both; }
-.bubble.is-unthinking::after { animation: tail-in-again 0.3s 0.15s ease both; }
-@keyframes tail-in { from { opacity: 0; transform: scale(0.5); } }
-@keyframes tail-in-again { from { opacity: 0; transform: scale(0.5); } }
+/* doodles coming in: one after another (delays set in script.js). Uses "translate"
+   so it doesn't fight the tilt, which uses "transform". */
+@keyframes doodle-in {
+  from { opacity: 0; translate: 0 24px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+/* the tail pops back in once the shape has changed */
+.bubble.is-thought::after { animation: tail-in 0.5s 0.45s cubic-bezier(.3, 1.8, .5, 1) both; }
+.bubble.is-unthinking::after { animation: tail-in-again 0.5s 0.35s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes tail-in { from { opacity: 0; transform: scale(0); } }
+@keyframes tail-in-again { from { opacity: 0; transform: scale(0); } }
 
 /* the little tail of the speech bubble */
 .bubble::after {
@@ -180,6 +186,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble-thought .doodle:nth-child(3) { left: 46%; top: 44%; width: 34px; height: 34px; }   /* snowboarding */
 .bubble-thought .doodle:nth-child(4) { left: 63%; top: 50%; width: 34px; height: 34px; }   /* cat */
 .bubble-thought .doodle { display: block; width: 30px; height: 30px; overflow: visible; animation: tilt 1.08s step-end infinite; }
+.bubble.is-thought .bubble-thought .doodle { animation: tilt 1.08s step-end infinite, doodle-in 0.65s cubic-bezier(.3, 1.7, .5, 1) both; }
 .bubble-thought .doodle g { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* /tilt/tilt/: two frames of 540ms, the same beat as the self-portrait GIF
@@ -204,9 +211,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   z-index: -1;
   background: var(--bubble);
   opacity: 0;
-  transform: scale(0.85);
+  transform: scale(0.55);
   transform-origin: 50% 100%;
-  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(.2, 1.3, .4, 1);
+  transition: opacity 0.35s ease, transform 0.75s cubic-bezier(.3, 1.6, .5, 1);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 98 C0 92 2 88 32 86 C30 74 48 68 62 75 C64 30 100 0 134 0 C172 0 196 20 199 54 C212 38 250 44 258 75 C266 70 278 74 277 91 C292 90 300 94 300 98 C300 108 280 113 150 118 C40 118 0 112 0 98 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 98 C0 92 2 88 32 86 C30 74 48 68 62 75 C64 30 100 0 134 0 C172 0 196 20 199 54 C212 38 250 44 258 75 C266 70 278 74 277 91 C292 90 300 94 300 98 C300 108 280 113 150 118 C40 118 0 112 0 98 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
@@ -224,7 +231,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble-thought .doodle { animation: none; }
-  .bubble.is-thought .bubble-thought, .bubble.is-unthinking .bubble-prefix, .bubble.is-unthinking .bubble-word,
+  .bubble.is-thought .bubble-thought .doodle, .bubble.is-unthinking .bubble-prefix, .bubble.is-unthinking .bubble-word,
   .bubble.is-thought::after, .bubble.is-unthinking::after { animation: none; }
 }
 
