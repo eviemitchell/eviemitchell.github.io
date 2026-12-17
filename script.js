@@ -226,7 +226,21 @@ function openViewer(src, alt, caption) {
   viewerCaption.textContent = caption || "";
   viewerCaption.hidden = !caption;
   viewer.classList.remove("is-zoomed");
+  sizeZoom();
   viewer.showModal();
+}
+
+/* Pages with <body data-zoom="half"> zoom images to twice the screen's width,
+   so about half the image fits across the screen at once (never past the
+   image's own size, so it stays sharp). Other pages zoom to full size. */
+function sizeZoom() {
+  const half = document.body.dataset.zoom === "half";
+  if (half && viewer.classList.contains("is-zoomed") && !viewerImage.hidden) {
+    const natural = viewerImage.naturalWidth || Infinity;
+    viewerImage.style.width = Math.min(window.innerWidth * 2, natural) + "px";
+  } else {
+    viewerImage.style.width = "";
+  }
 }
 
 viewer.querySelector(".viewer-close").addEventListener("click", function () {
@@ -235,6 +249,7 @@ viewer.querySelector(".viewer-close").addEventListener("click", function () {
 viewer.addEventListener("click", function (event) {
   if (event.target === viewerImage || event.target === viewerVideo) {
     viewer.classList.toggle("is-zoomed");   // click the image: zoom in or out
+    sizeZoom();
   } else if (!event.target.closest(".viewer-close")) {
     viewer.close();                          // click anywhere else: close
   }
