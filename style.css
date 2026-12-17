@@ -148,7 +148,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble-thought { display: none; margin: 0; white-space: nowrap; }
 .bubble.is-thought .bubble-prefix,
 .bubble.is-thought .bubble-word { display: none; }
-.bubble.is-thought .bubble-thought { display: flex; justify-content: center; gap: 12px; font-size: 22px; line-height: 1.5; }
+.bubble.is-thought .bubble-thought { display: block; font-size: 20px; line-height: 1; }
+/* the emojis are scattered around the cloud (positions are % of the cloud's box) */
+.bubble.is-thought .bubble-thought span { position: absolute; }
+.bubble-thought span:nth-child(1) { left: 33%; top: 18%; }
+.bubble-thought span:nth-child(2) { left: 14%; top: 60%; }
+.bubble-thought span:nth-child(3) { left: 52%; top: 46%; }
+.bubble-thought span:nth-child(4) { left: 77%; top: 70%; }
 .bubble-thought span { display: inline-block; animation: float 1.8s ease-in-out infinite; }
 .bubble-thought span:nth-child(2) { animation-delay: -0.45s; }
 .bubble-thought span:nth-child(3) { animation-delay: -0.9s; }
@@ -161,7 +167,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
    to the right, and a flat bottom. Drawn as a mask over the bubble color. */
 .bubble.is-thought {
   isolation: isolate;
-  padding: 62px 24px 14px;
+  height: 112px;
+  padding: 0;
   border-radius: 0;
   background: transparent;
 }
@@ -171,10 +178,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   inset: 0;
   z-index: -1;
   background: var(--bubble);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C195 52 225 55 230 70 C245 58 280 68 285 100 C292 92 300 100 300 110 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C195 52 225 55 230 70 C245 58 280 68 285 100 C292 92 300 100 300 110 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C198 60 228 63 236 80 C254 76 282 84 288 106 C294 102 300 108 300 114 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C198 60 228 63 236 80 C254 76 282 84 288 106 C294 102 300 108 300 114 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
-/* the tail becomes three dots, growing toward the bubble, so it reads as a thought */
+/* the tail becomes two dots, growing toward the bubble, so it reads as a thought */
 .bubble.is-thought::after {
   left: 150px;
   bottom: -20px;
@@ -182,7 +189,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   height: 14px;
   border-radius: 50%;
   clip-path: none;
-  box-shadow: 11px 14px 0 -2px var(--bubble), 20px 26px 0 -4px var(--bubble);
+  box-shadow: 14px 20px 0 -3px var(--bubble);   /* the second, smaller dot */
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble-thought span { animation: none; }
@@ -539,7 +546,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .bubble::after { display: none; }
   .bubble.is-thought::before { display: none; }
   .bubble.is-thought { padding: 4px 0 12px; }
-  .bubble.is-thought .bubble-thought { font-size: 18px; gap: 10px; }
+  .bubble.is-thought { height: auto; }
+  .bubble.is-thought .bubble-thought { display: flex; font-size: 18px; gap: 10px; line-height: 1.5; }
+  .bubble.is-thought .bubble-thought span { position: static; }
 
   .bubble-avatar {
     display: block;
