@@ -157,15 +157,32 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   0%, 100% { transform: translateY(1px) rotate(-3deg); }
   50%      { transform: translateY(-2px) rotate(3deg); }
 }
+/* the cloud shape (from Evie's sketch): a big dome on the left, smaller puffs
+   to the right, and a flat bottom. Drawn as a mask over the bubble color. */
+.bubble.is-thought {
+  isolation: isolate;
+  padding: 62px 24px 14px;
+  border-radius: 0;
+  background: transparent;
+}
+.bubble.is-thought::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bubble);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C195 52 225 55 230 70 C245 58 280 68 285 100 C292 92 300 100 300 110 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C195 52 225 55 230 70 C245 58 280 68 285 100 C292 92 300 100 300 110 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
 /* the tail becomes three dots, growing toward the bubble, so it reads as a thought */
 .bubble.is-thought::after {
   left: 150px;
-  bottom: -24px;
+  bottom: -20px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
   clip-path: none;
-  box-shadow: 13px 17px 0 -2px var(--bubble), 23px 31px 0 -4px var(--bubble);
+  box-shadow: 11px 14px 0 -2px var(--bubble), 20px 26px 0 -4px var(--bubble);
 }
 @media (prefers-reduced-motion: reduce) {
   .bubble-thought span { animation: none; }
@@ -520,6 +537,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   }
   .bubble.is-visible { max-height: 90px; padding: 4px 0 12px; }
   .bubble::after { display: none; }
+  .bubble.is-thought::before { display: none; }
+  .bubble.is-thought { padding: 4px 0 12px; }
   .bubble.is-thought .bubble-thought { font-size: 18px; gap: 10px; }
 
   .bubble-avatar {
