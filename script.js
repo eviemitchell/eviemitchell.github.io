@@ -66,15 +66,66 @@ function activate(section) {
 
   bubble.classList.add("is-visible");
 
+  // a section with data-thought shows the thought cloud of doodles instead of words
+  const toThought = "thought" in section.dataset;
+  const morphing = toThought !== bubble.classList.contains("is-thought");
+
   // Fade the old word out, swap the text, fade the new word in.
   wordText.classList.add("is-swapping");
+  if (morphing) bubble.classList.add("is-morphing");   // everything inside swipes down and out
   setTimeout(function () {
-    prefixText.textContent = section.dataset.prefix || DEFAULT_PREFIX;
-    wordText.textContent = word;
+    resize(function () {
+      prefixText.textContent = section.dataset.prefix || DEFAULT_PREFIX;
+      wordText.textContent = word;
+      if (morphing) {
+        bubble.classList.toggle("is-thought", toThought);
+        bubble.classList.toggle("is-unthinking", !toThought);
+        syncDoodles();
+      }
+    }, morphing);
     wordText.classList.remove("is-swapping");
-  }, 150);
+    bubble.classList.remove("is-morphing");
+  }, morphing ? 240 : 150);   // a bit longer when the shape changes, so the words visibly leave first
 
   playSparkle();
+}
+
+// Change what's in the bubble and animate its size from the old to the new:
+// measure it before and after the change, then tween between the two. Slow and
+// bouncy when it turns into (or out of) the thought cloud, quicker for a new word.
+// A new change always starts from wherever the last one had got to.
+let sizeAnim = null;
+function resize(change, morphing) {
+  const before = bubble.getBoundingClientRect();
+  const marginBefore = getComputedStyle(bubble).marginTop;
+  if (sizeAnim) sizeAnim.cancel();
+  change();
+  // phones (the bar just swaps) and reduced motion: no size animation
+  if (window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches) return;
+  const after = bubble.getBoundingClientRect();
+  const marginAfter = getComputedStyle(bubble).marginTop;
+  if (before.width === after.width && before.height === after.height) return;
+  // the margin moves with the size, so the bottom of the bubble stays in place
+  sizeAnim = bubble.animate([
+    { width: before.width + "px", height: before.height + "px", minWidth: 0, marginTop: marginBefore },
+    { width: after.width + "px", height: after.height + "px", minWidth: 0, marginTop: marginAfter }
+  ], morphing
+    ? { duration: 750, easing: "cubic-bezier(.3, 1.45, .5, 1)" }
+    : { duration: 380, easing: "cubic-bezier(.3, 1.3, .5, 1)" });
+}
+
+// Line the doodles' tilt up with the self-portrait GIF: both flip every 540ms,
+// and the GIF started playing when it finished loading.
+const GIF_LOOP = 1080;
+function syncDoodles() {
+  const gif = document.querySelector(".drawing img");
+  const entry = gif && performance.getEntriesByName(gif.currentSrc || gif.src)[0];
+  const start = entry ? entry.responseEnd : 0;
+  const offset = (performance.now() - start) % GIF_LOOP;
+  // two delays: the tilt (in step with the GIF), then the swipe-in, one doodle after another
+  document.querySelectorAll(".bubble-thought .doodle").forEach(function (doodle, i) {
+    doodle.style.animationDelay = -offset + "ms, " + (200 + i * 90) + "ms";
+  });
 }
 
 // Find the last section whose top has passed 45% of the way down the screen.
@@ -226,7 +277,19 @@ function openViewer(src, alt, caption) {
   viewerCaption.textContent = caption || "";
   viewerCaption.hidden = !caption;
   viewer.classList.remove("is-zoomed");
+  sizeZoom();
   viewer.showModal();
+}
+
+/* Zoomed images are twice the screen's width, so about half the image fits
+   across the screen at once (never past the image's own size, so it stays sharp). */
+function sizeZoom() {
+  if (viewer.classList.contains("is-zoomed") && !viewerImage.hidden) {
+    const natural = viewerImage.naturalWidth || Infinity;
+    viewerImage.style.width = Math.min(window.innerWidth * 2, natural) + "px";
+  } else {
+    viewerImage.style.width = "";
+  }
 }
 
 viewer.querySelector(".viewer-close").addEventListener("click", function () {
@@ -235,6 +298,7 @@ viewer.querySelector(".viewer-close").addEventListener("click", function () {
 viewer.addEventListener("click", function (event) {
   if (event.target === viewerImage || event.target === viewerVideo) {
     viewer.classList.toggle("is-zoomed");   // click the image: zoom in or out
+    sizeZoom();
   } else if (!event.target.closest(".viewer-close")) {
     viewer.close();                          // click anywhere else: close
   }
