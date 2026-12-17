@@ -88,15 +88,18 @@ function activate(section) {
 // measure it before and after the switch, then animate between the two sizes.
 function morph(toThought) {
   const before = bubble.getBoundingClientRect();
+  const marginBefore = getComputedStyle(bubble).marginTop;
   bubble.classList.toggle("is-thought", toThought);
   bubble.classList.toggle("is-unthinking", !toThought);
   syncDoodles();
   // phones (the bar just swaps) and reduced motion: no size animation
   if (window.matchMedia("(max-width: 960px), (prefers-reduced-motion: reduce)").matches) return;
   const after = bubble.getBoundingClientRect();
+  const marginAfter = getComputedStyle(bubble).marginTop;
+  // the margin moves with the size, so the bottom of the bubble stays in place
   bubble.animate([
-    { width: before.width + "px", height: before.height + "px", minWidth: 0 },
-    { width: after.width + "px", height: after.height + "px", minWidth: 0 }
+    { width: before.width + "px", height: before.height + "px", minWidth: 0, marginTop: marginBefore },
+    { width: after.width + "px", height: after.height + "px", minWidth: 0, marginTop: marginAfter }
   ], { duration: 750, easing: "cubic-bezier(.3, 1.45, .5, 1)" });   // slow, with a little bounce
 }
 

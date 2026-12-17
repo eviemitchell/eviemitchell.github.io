@@ -120,6 +120,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   position: relative;
   display: inline-block;
   min-width: 268px;
+  margin-top: 26px;   /* the thought cloud is 26px taller; this keeps both their bottoms (and the gap to the drawing) in the same place */
   padding: 16px 22px 20px;
   border-radius: 26px;
   background: var(--bubble);
@@ -199,6 +200,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* the cloud shape (from Evie's sketch): a big dome, smaller puffs either side,
    sitting on a long, gently rounded oval base. Drawn as a mask over the bubble color. */
 .bubble.is-thought {
+  margin-top: 0;
   width: 256px;
   min-width: 0;
   height: 124px;
@@ -258,9 +260,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   width: 250px;
   transition: top 0.35s ease;
 }
-/* once the bubble shows (first project onward) the drawing slides down once, far enough
-   that the taller thought cloud also fits, then stays put */
-.rail:has(.bubble.is-visible) .drawing { top: 140px; }
+/* once the bubble shows (first project onward) the drawing slides down once, along with
+   the bubble, so the taller thought cloud also fits; then it stays put */
+.rail:has(.bubble.is-visible) .drawing { top: 144px; }
 .drawing img { position: relative; width: 250px; height: 366px; }
 
 /* the chair drawn under the doodle */
@@ -580,6 +582,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     align-items: center;
     gap: 10px;
     min-width: 0;
+    margin-top: 0;
     padding: 0;
     background: none;
     max-height: 0;
