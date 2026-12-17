@@ -34,7 +34,6 @@ const bubble = document.querySelector(".bubble");
 const bubbleSections = document.querySelectorAll("[data-word]");
 const prefixText = document.querySelector(".bubble-prefix");
 const wordText = document.querySelector(".bubble-word");
-const thoughtText = document.querySelector(".bubble-thought");
 const sparkles = document.querySelectorAll(".pen-sparkle");
 
 const DEFAULT_PREFIX = "I've designed for";
@@ -72,17 +71,8 @@ function activate(section) {
   setTimeout(function () {
     prefixText.textContent = section.dataset.prefix || DEFAULT_PREFIX;
     wordText.textContent = word;
-    // data-thought="..." shows a thought cloud of floating emojis instead of words
-    const thought = section.dataset.thought;
-    bubble.classList.toggle("is-thought", !!thought);
-    if (thoughtText) {
-      thoughtText.innerHTML = "";
-      (thought || "").split(" ").filter(Boolean).forEach(function (emoji) {
-        const span = document.createElement("span");
-        span.textContent = emoji;
-        thoughtText.appendChild(span);
-      });
-    }
+    // a section with data-thought shows the thought cloud of doodles instead of words
+    bubble.classList.toggle("is-thought", "thought" in section.dataset);
     wordText.classList.remove("is-swapping");
   }, 150);
 

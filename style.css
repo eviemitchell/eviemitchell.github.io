@@ -148,17 +148,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble-thought { display: none; margin: 0; white-space: nowrap; }
 .bubble.is-thought .bubble-prefix,
 .bubble.is-thought .bubble-word { display: none; }
-.bubble.is-thought .bubble-thought { display: block; font-size: 20px; line-height: 1; }
+.bubble.is-thought .bubble-thought { display: block; }
 /* the emojis are scattered around the cloud (positions are % of the cloud's box) */
-.bubble.is-thought .bubble-thought span { position: absolute; }
-.bubble-thought span:nth-child(1) { left: 33%; top: 18%; }
-.bubble-thought span:nth-child(2) { left: 17.75%; top: 60%; }
-.bubble-thought span:nth-child(3) { left: 44.5%; top: 46%; }
-.bubble-thought span:nth-child(4) { left: 69.5%; top: 70%; }
-.bubble-thought span { display: inline-block; animation: float 1.8s ease-in-out infinite; }
-.bubble-thought span:nth-child(2) { animation-delay: -0.45s; }
-.bubble-thought span:nth-child(3) { animation-delay: -0.9s; }
-.bubble-thought span:nth-child(4) { animation-delay: -1.35s; }
+.bubble.is-thought .bubble-thought .doodle { position: absolute; }
+.bubble-thought .doodle:nth-child(1) { left: 33%; top: 18%; }
+.bubble-thought .doodle:nth-child(2) { left: 17.75%; top: 60%; }
+.bubble-thought .doodle:nth-child(3) { left: 44.5%; top: 46%; }
+.bubble-thought .doodle:nth-child(4) { left: 69.5%; top: 70%; }
+.bubble-thought .doodle { display: block; width: 30px; height: 30px; overflow: visible; animation: float 1.8s ease-in-out infinite; }
+.bubble-thought .doodle g { fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.bubble-thought .doodle:nth-child(2) { animation-delay: -0.45s; }
+.bubble-thought .doodle:nth-child(3) { animation-delay: -0.9s; }
+.bubble-thought .doodle:nth-child(4) { animation-delay: -1.35s; }
 @keyframes float {
   0%, 100% { transform: translateY(1px) rotate(-3deg); }
   50%      { transform: translateY(-2px) rotate(3deg); }
@@ -192,7 +193,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   box-shadow: 14px 20px 0 -3px var(--bubble);   /* the second, smaller dot */
 }
 @media (prefers-reduced-motion: reduce) {
-  .bubble-thought span { animation: none; }
+  .bubble-thought .doodle { animation: none; }
 }
 
 .bubble-prefix { margin: 0; font-size: 15px; color: var(--muted); }
@@ -547,8 +548,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .bubble.is-thought::before { display: none; }
   .bubble.is-thought { padding: 4px 0 12px; }
   .bubble.is-thought { height: auto; }
-  .bubble.is-thought .bubble-thought { display: flex; font-size: 18px; gap: 10px; line-height: 1.5; }
-  .bubble.is-thought .bubble-thought span { position: static; }
+  .bubble.is-thought .bubble-thought { display: flex; gap: 10px; }
+  .bubble.is-thought .bubble-thought .doodle { position: static; width: 24px; height: 24px; }
 
   .bubble-avatar {
     display: block;
