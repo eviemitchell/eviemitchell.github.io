@@ -152,9 +152,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* the emojis are scattered around the cloud (positions are % of the cloud's box) */
 .bubble.is-thought .bubble-thought span { position: absolute; }
 .bubble-thought span:nth-child(1) { left: 33%; top: 18%; }
-.bubble-thought span:nth-child(2) { left: 14%; top: 60%; }
-.bubble-thought span:nth-child(3) { left: 52%; top: 46%; }
-.bubble-thought span:nth-child(4) { left: 77%; top: 70%; }
+.bubble-thought span:nth-child(2) { left: 17.75%; top: 60%; }
+.bubble-thought span:nth-child(3) { left: 44.5%; top: 46%; }
+.bubble-thought span:nth-child(4) { left: 69.5%; top: 70%; }
 .bubble-thought span { display: inline-block; animation: float 1.8s ease-in-out infinite; }
 .bubble-thought span:nth-child(2) { animation-delay: -0.45s; }
 .bubble-thought span:nth-child(3) { animation-delay: -0.9s; }
