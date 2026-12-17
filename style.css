@@ -152,7 +152,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* the doodles are scattered around the cloud (positions are % of the cloud's box) */
 .bubble.is-thought .bubble-thought .doodle { position: absolute; }
 .bubble-thought .doodle:nth-child(1) { left: 33%; top: 18%; }
-.bubble-thought .doodle:nth-child(2) { left: 17.75%; top: 60%; }
+.bubble-thought .doodle:nth-child(2) { left: 17.75%; top: 66%; }
 .bubble-thought .doodle:nth-child(3) { left: 40%; top: 46%; }
 .bubble-thought .doodle:nth-child(4) { left: 62%; top: 68%; }
 .bubble-thought .doodle { display: block; width: 30px; height: 30px; overflow: visible; animation: tilt 1.08s step-end infinite; }
@@ -164,8 +164,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   0%   { transform: rotate(-7deg); }
   50%, 100% { transform: rotate(7deg); }
 }
-/* the cloud shape (from Evie's sketch): a big dome on the left, smaller puffs
-   to the right, and a flat bottom. Drawn as a mask over the bubble color. */
+/* the cloud shape (from Evie's sketch): a big dome, smaller puffs either side,
+   sitting on a long, gently rounded oval base. Drawn as a mask over the bubble color. */
 .bubble.is-thought {
   isolation: isolate;
   height: 112px;
@@ -179,8 +179,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   inset: 0;
   z-index: -1;
   background: var(--bubble);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C198 60 228 63 236 80 C254 76 282 84 288 106 C294 102 300 108 300 114 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M2 120 C0 104 10 88 30 90 C30 20 60 0 110 0 C160 0 182 30 185 68 C198 60 228 63 236 80 C254 76 282 84 288 106 C294 102 300 108 300 114 L300 120 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 106 C0 96 10 91 22 91 C24 78 44 70 56 77 C56 30 90 0 127 0 C160 0 176 25 178 51 C195 38 225 45 231 72 C240 68 250 78 247 88 C275 89 300 90 300 97 C300 106 250 116 150 120 C60 122 0 116 0 106 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='none'%3E%3Cpath d='M0 106 C0 96 10 91 22 91 C24 78 44 70 56 77 C56 30 90 0 127 0 C160 0 176 25 178 51 C195 38 225 45 231 72 C240 68 250 78 247 88 C275 89 300 90 300 97 C300 106 250 116 150 120 C60 122 0 116 0 106 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 /* the tail becomes two dots, growing toward the bubble, so it reads as a thought */
 .bubble.is-thought::after {
