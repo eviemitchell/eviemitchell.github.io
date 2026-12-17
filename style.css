@@ -135,12 +135,58 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .bubble::after {
   content: "";
   position: absolute;
-  left: 70px;
+  left: 150px;   /* over the drawing's head, leaning toward it */
   bottom: -14px;
   width: 26px;
   height: 18px;
   background: var(--bubble);
-  clip-path: polygon(0 0, 100% 0, 35% 100%);
+  clip-path: polygon(0 0, 100% 0, 65% 100%);
+}
+
+/* THOUGHT CLOUD: a section with data-thought="..." (the about section) turns the
+   bubble into a cloud, with its emojis bobbing inside. */
+.bubble-thought { display: none; margin: 0; white-space: nowrap; }
+.bubble.is-thought .bubble-prefix,
+.bubble.is-thought .bubble-word { display: none; }
+.bubble.is-thought .bubble-thought { display: flex; gap: 10px; font-size: 30px; line-height: 1.4; }
+.bubble-thought span { display: inline-block; animation: float 3s ease-in-out infinite; }
+.bubble-thought span:nth-child(2n) { animation-delay: -1s; }
+.bubble-thought span:nth-child(3n) { animation-delay: -2s; }
+@keyframes float {
+  0%, 100% { transform: translateY(3px) rotate(-5deg); }
+  50%      { transform: translateY(-5px) rotate(5deg); }
+}
+.bubble.is-thought { padding: 18px 28px; border-radius: 48px; }
+/* the cloud's puffy edge: overlapping circles around the bubble */
+.bubble.is-thought::before {
+  content: "";
+  position: absolute;
+  inset: -18px -16px;
+  z-index: -1;
+  background:
+    radial-gradient(circle 26px at 18% 26px, var(--bubble) 98%, transparent),
+    radial-gradient(circle 30px at 40% 30px, var(--bubble) 98%, transparent),
+    radial-gradient(circle 28px at 62% 28px, var(--bubble) 98%, transparent),
+    radial-gradient(circle 26px at 83% 28px, var(--bubble) 98%, transparent),
+    radial-gradient(circle 32px at 32px 50%, var(--bubble) 98%, transparent),
+    radial-gradient(circle 32px at calc(100% - 32px) 50%, var(--bubble) 98%, transparent),
+    radial-gradient(circle 26px at 22% calc(100% - 26px), var(--bubble) 98%, transparent),
+    radial-gradient(circle 30px at 46% calc(100% - 30px), var(--bubble) 98%, transparent),
+    radial-gradient(circle 26px at 70% calc(100% - 26px), var(--bubble) 98%, transparent),
+    radial-gradient(circle 24px at 88% calc(100% - 26px), var(--bubble) 98%, transparent);
+}
+/* the tail becomes two little thought puffs trailing toward her head */
+.bubble.is-thought::after {
+  left: 150px;
+  bottom: -30px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  clip-path: none;
+  box-shadow: 18px 26px 0 -4px var(--bubble);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble-thought span { animation: none; }
 }
 
 .bubble-prefix { margin: 0; font-size: 15px; color: var(--muted); }
@@ -491,7 +537,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.35s ease;
   }
   .bubble.is-visible { max-height: 90px; padding: 4px 0 12px; }
-  .bubble::after { display: none; }
+  .bubble::after, .bubble.is-thought::before { display: none; }
+  .bubble.is-thought { padding: 4px 0 12px; border-radius: 0; }
+  .bubble.is-thought .bubble-thought { font-size: 22px; gap: 8px; }
 
   .bubble-avatar {
     display: block;
