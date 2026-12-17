@@ -15,10 +15,10 @@
   --ink: #1C1C1A;         /* main text */
   --muted: #66665F;       /* secondary text (dates, captions) */
   --line: #EAE9E4;        /* thin divider lines */
-  --bubble: #E2E2EA;      /* speech bubbles and question boxes (cool gray, like the drawing's hair and skirt) */
+  --bubble: #EBEAF1;      /* speech bubbles, question boxes, and the highlighted project (soft cool lavender-gray) */
   --accent: #6B54D3;      /* purple: every drawing, chart, sparkle, and link hover */
   --sparkle: var(--accent);
-  --box-hover: #F3F1F8;   /* tint behind a boxed project card on hover (experiment) */
+  --box-hover: var(--bubble);   /* tint behind the highlighted project card: same as the bubble */
 
   /* layout */
   --column: 560px;        /* width of the main text column */
