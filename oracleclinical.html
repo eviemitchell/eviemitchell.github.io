@@ -184,13 +184,13 @@
           <a href="clinical/model-slides.webp"><img src="clinical/model-slides.webp" width="2440" height="1390" loading="lazy" alt="Four intro slides from the Review and do: Potential models deck. A purple cover slide, then one slide each for the Hidden Drawer, the Side Panel, and the scrapped Collection Bucket, each with a simple wireframe of where the note sits on the chart." style="filter: drop-shadow(1px 1px 6px #D2D2DE);"></a>
         </figure>
 
-        <h3 class="subhead">Model B: Hidden Drawer</h3>
+        <h3 class="subhead">Model A: Hidden Drawer</h3>
         <p>A persistent note button lives in the top-level search and nav bar, always one tap away. Tap it, or drag any piece of the chart onto it, and a drawer slides out over the chart. The rest of the screen scrims out, so the doctor gets full focus on writing.</p>
         <figure class="shot motion">
           <video src="clinical/hidden-drawer.mp4" poster="clinical/hidden-drawer-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the hidden drawer model. A lab result is dragged onto the Note button in the nav bar, and a note drawer slides out over the chart while the rest of the chart scrims out."></video>
         </figure>
 
-        <h3 class="subhead">Model A: Side Panel</h3>
+        <h3 class="subhead">Model B: Side Panel</h3>
         <p>The right side of the chart becomes a home for the things a clinician needs to stay aware of, as floating modules: <i>Needs attention</i>, <i>Messages</i>, and <i>Notes</i>. Clicking any one expands it to take over the panel. The chart never leaves the screen, and all three stay face up and one click away.</p>
         <figure class="shot motion">
           <video src="clinical/side-panel.mp4" poster="clinical/side-panel-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the side panel model. The right side of the chart holds Needs attention, Messages, and Notes modules. Clicking Notes expands it to take over the right panel while the chart stays in view."></video>
@@ -203,8 +203,7 @@
           <video src="clinical/bucket-generate.mp4" poster="clinical/bucket-generate-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the bucket model. Chart content and a dictated thought are dropped into a small Clinical Note module, then Generate turns them into a narrative note, generated from vitals, results, and dictation."></video>
         </figure>
 
-        <h3 class="subhead">From my model to the design system</h3>
-        <p>The side panel ended up mattering beyond notes. The components team took my notes module and right-panel model and built it into our <b>action panel</b> component, one of the fundamental layouts across the EHR. They swapped the three floating modules for tabs in the bottom right, but otherwise the pattern was picked up as I designed it :)</p>
+        <p class="lead">My expanding/collapsing side panel went on to shape the design system: our components team turned it into the action panel, one of the core layouts across the EHR :)</p>
         <figure class="shot motion">
           <video src="clinical/action-panel-evolution.mp4" poster="clinical/action-panel-evolution-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the design system's action panel component on the right side of the chart. The user clicks its tabs in the bottom right, from Needs attention to Messages to Notes."></video>
         </figure>
@@ -249,7 +248,7 @@
         <h2><span class="section-number">07</span>Designing for trust in AI</h2>
 
         <div class="split split-phone">
-        <p>In software as a medical device, it is imperative that all decisions are still made by a trained physician. AI can provide relevant context, make recommendations, and contribute to records, but a clinician will always be legally and medically responsible for treatment and every word of the record.</p>
+        <p>In software as a medical device, it is imperative that all decisions are still made by a trained physician. AI can provide relevant context and make recommendations, but a clinician will always be legally and medically responsible for treatment and every word of the record.</p>
 
           <figure class="shot">
             <a href="clinical/ibm1979.jpg"><img src="clinical/ibm1979.jpg" loading="lazy" alt="A photo of a document stating in black all capital text: A computer can never be held accountable, therefore a computer must never make a management decision." style="filter: drop-shadow(1px 1px 6px #D2D2DE);"></a>
