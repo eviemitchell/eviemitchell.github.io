@@ -14,6 +14,7 @@
    D. CLICK BURSTS: a little hand-drawn sunburst wherever you click.
    E. VERSION CARD: fills the footer's "v4" card with live GitHub numbers.
    F. GIFS AND VIDEOS: click one (or press Enter) to pause or play it.
+   G. FADE AND RISE: content floats up into place as you scroll to it.
 
    To change the bubble words, edit data-word="..." in index.html.
    To tweak the bursts, change the numbers in BURST SETTINGS below.
@@ -621,4 +622,41 @@ function gifPlayer(img, label) {
     },
     onChange: null
   };
+}
+
+
+/* ---------- G. FADE AND RISE ON SCROLL (every page) ----------
+   Text, images and project cards below the first screen start a little lower
+   and see-through, then float up into place as you scroll to them, with the
+   same easing as the homepage bubble. Things already on screen when the page
+   opens are left alone, and "reduce motion" turns this off. Edit FADE_TARGETS
+   to change what animates. */
+const FADE_TARGETS = [
+  ".case-section > :not(hr):not(.space)",
+  ".case-body > :not(.case-section):not(hr):not(.space):not(.space-xl)",
+  ".more-work", ".case-signoff",
+  ".work .project", ".me > *",
+  ".about.photos-print > :not(.site-footer)"
+].join(", ");
+
+if (!reduceMotionSetting.matches && "IntersectionObserver" in window) {
+  const fadeWatcher = new IntersectionObserver(function (entries) {
+    // things that come in together are staggered a touch, top to bottom
+    let order = 0;
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+      const el = entry.target;
+      el.style.transitionDelay = entry.isIntersecting ? (order++ * 0.07) + "s" : "0s";
+      el.classList.add("fade-in");
+      fadeWatcher.unobserve(el);
+      // once it's in, drop our transition so hover effects keep their own timing
+      setTimeout(function () { el.classList.add("fade-done"); el.style.transitionDelay = ""; }, 1400);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+
+  document.querySelectorAll(FADE_TARGETS).forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;   // already on the first screen
+    el.classList.add("fade-ready");
+    fadeWatcher.observe(el);
+  });
 }

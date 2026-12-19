@@ -888,3 +888,12 @@ html:has(.viewer[open]) { overflow: hidden; }   /* the page stays put behind it 
 @media (prefers-reduced-motion: reduce) {
   .js .site-footer::before { transform: none; }
 }
+
+/* ---------- FADE AND RISE ON SCROLL (script.js, part G) ----------
+   Same lift and bouncy easing as the bubble's words. */
+.fade-ready:not(.fade-done) {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.5s ease, translate 0.8s cubic-bezier(.3, 1.4, .5, 1);
+}
+.fade-ready.fade-in { opacity: 1; translate: 0 0; }
