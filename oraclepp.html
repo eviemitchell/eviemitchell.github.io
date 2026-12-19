@@ -15,6 +15,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Patient portal at Oracle Health | Evie Mitchell</title>
   <meta name="description" content="How Evie Mitchell helped launch Oracle Health's AI-first patient portal from zero to the App Store in four months.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Evie Mitchell">
+  <meta property="og:title" content="Patient portal at Oracle Health | Evie Mitchell">
+  <meta property="og:description" content="How Evie Mitchell helped launch Oracle Health's AI-first patient portal from zero to the App Store in four months.">
+  <meta property="og:url" content="https://eviemitchell.github.io/oraclepp.html">
+  <meta property="og:image" content="https://eviemitchell.github.io/images/og/oraclepp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,11 +78,11 @@
     </dl>
 
     <figure class="shot shot-cover">
-      <a href="images/portal.png"><img src="images/portal.png" fetchpriority="high" alt="Oracle Health patient app cover image"></a>
+      <a href="images/portal.webp"><img src="images/portal.webp" fetchpriority="high" alt="Oracle Health patient app cover image"></a>
     </figure>
 
 
-    <div class="case-body">
+    <div class="case-body is-roomy-page">
 
       <!-- ================= THE PROBLEM ================= -->
       <section class="case-section" id="approach">
@@ -124,7 +133,7 @@
         <!-- loops on its own; click (or press Enter) to pause and play -->
         <figure class="motion">
           <!-- a silent video: no sound track, and no controls (no "controls" word) -->
-          <video src="pp/home-walkthrough.mp4" width="1536" height="864" autoplay loop muted playsinline aria-label="An annotated walkthrough of the patient app's home dashboard: a greeting with the next visit and to-dos, plain-language summaries that group each condition with its treatment plan and progress toward goals, suggested care that explains why it matters, and recent visits and vitals."></video>
+          <video src="pp/home-walkthrough.mp4" poster="pp/home-walkthrough-poster.webp" width="1536" height="864" loop muted playsinline preload="none" aria-label="An annotated walkthrough of the patient app's home dashboard: a greeting with the next visit and to-dos, plain-language summaries that group each condition with its treatment plan and progress toward goals, suggested care that explains why it matters, and recent visits and vitals."></video>
         </figure>
 
         <div class="space"></div>
@@ -141,7 +150,7 @@
           </div>
           <figure class="motion">
             <!-- a silent video: no sound track, and no controls (no "controls" word) -->
-            <video src="pp/caregaps.mp4" width="640" height="1396" autoplay loop muted playsinline aria-label="A patient, Aidan, opens a recommended clinical trial and sees why he matches it, says he's interested, schedules his referred oncology follow-up from suggested times, and sends his doctor his outside PET scan results before the visit. His dashboard then shows the upcoming visit and the trial's status."></video>
+            <video src="pp/caregaps.mp4" poster="pp/caregaps-poster.webp" width="640" height="1396" loop muted playsinline preload="none" aria-label="A patient, Aidan, opens a recommended clinical trial and sees why he matches it, says he's interested, schedules his referred oncology follow-up from suggested times, and sends his doctor his outside PET scan results before the visit. His dashboard then shows the upcoming visit and the trial's status."></video>
           </figure>
         </div>
         <p>In evaluative testing, patients completed care-gap tasks 50% faster with the recommended care experience.</p>
@@ -168,7 +177,7 @@
           </div>
           <figure class="motion">
             <!-- a silent video: no sound track, and no controls (no "controls" word) -->
-            <video src="pp/proxy-switcher.mp4" width="640" height="1384" autoplay loop muted playsinline aria-label="The proxy switcher: a user switches from their own profile to a family member's, and the app updates to show that person's care."></video>
+            <video src="pp/proxy-switcher.mp4" poster="pp/proxy-switcher-poster.webp" width="640" height="1384" loop muted playsinline preload="none" aria-label="The proxy switcher: a user switches from their own profile to a family member's, and the app updates to show that person's care."></video>
           </figure>
         </div>
           <div class="space"></div>
@@ -197,7 +206,7 @@
       <section class="case-section" id="shipping">
         <h2><span class="section-number">04</span>Shipping</h2>
         <p>To get our MVP shipped in 4 months, we worked very closely with engineering. And once their work was near complete, our job became making sure what shipped actually matched what we designed.</p>
-        <p class="lead">I logged and tracked visual and functional bugs across the whole product, working directly with engineers to resolve them before launch, and ensuring we had 100% design parity at GA.</p>
+        <p class="lead">I logged and tracked visual and functional bugs across the whole product, working directly with engineers to resolve them. In all, I logged and closed 34 implementation bugs before GA.</p>
       </section>
 
 
@@ -215,7 +224,7 @@
         <ul class="metrics">
           <li><strong class="metric-number">&lt;4 mo</strong> <span class="metric-label">zero to launch</span></li>
           <li><strong class="metric-number">13</strong> <span class="metric-label">users validated my proxy account model</span></li>
-          <li><strong class="metric-number">100%</strong> <span class="metric-label">design parity at GA</span></li>
+          <li><strong class="metric-number">34</strong> <span class="metric-label">implementation bugs logged and closed before GA</span></li>
         </ul>
       </section>
 

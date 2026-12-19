@@ -15,6 +15,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clinical documentation at Oracle Health | Evie Mitchell</title>
   <meta name="description" content="How Evie Mitchell designed AI-assisted clinical documentation that helps doctors and nurses avoid burnout.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Evie Mitchell">
+  <meta property="og:title" content="Clinical documentation at Oracle Health | Evie Mitchell">
+  <meta property="og:description" content="How Evie Mitchell designed AI-assisted clinical documentation that helps doctors and nurses avoid burnout.">
+  <meta property="og:url" content="https://eviemitchell.github.io/oracleclinical.html">
+  <meta property="og:image" content="https://eviemitchell.github.io/images/og/oracleclinical.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,12 +207,13 @@
 
         <h3 class="subhead">Scrapped Exploration: Collection Bucket</h3>
         <p>Listening to doctors, I realized <b>a note is really a collection of clues</b>: a lab value, a vitals trend, a line from an old visit. So I explored a "bucket," a small module where doctors drop anything from the chart and jot or dictate quick thoughts as they investigate. When they're done, they hit <b>Generate</b>, and AI turns it all into a narrative note.</p>
-        <p>It was a little too much of a black box. Doctors are responsible for every word of the record, and here they couldn't see how the note came together. The side panel we chose keeps the same spirit, collecting clues as you go and letting AI shape the narrative, but the note stays in view and builds right in front of them.</p>
         <figure class="shot motion">
           <video src="clinical/bucket-generate.mp4" poster="clinical/bucket-generate-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the bucket model. Chart content and a dictated thought are dropped into a small Clinical Note module, then Generate turns them into a narrative note, generated from vitals, results, and dictation."></video>
         </figure>
+        <p class="lead">Based on clinician feedback, we went with Model B, the side panel.</p>
+        <p>The collection model resonated with physicians, but felt like too much of a black box. Doctors are responsible for every word of the record, and here they couldn't see how the note came together. The side panel we chose keeps the same spirit, collecting clues as you go and letting AI shape the narrative, but the note stays in view and builds right in front of them.</p>
 
-        <p class="lead">My expanding/collapsing side panel went on to shape the design system: our components team turned it into the action panel, one of the core layouts across the EHR :)</p>
+        <p class="lead">My side panel pattern went on to shape the design system: our components team turned it into the action panel, one of the core layouts across the EHR.</p>
         <figure class="shot motion">
           <video src="clinical/action-panel-evolution.mp4" poster="clinical/action-panel-evolution-poster.webp" width="1280" height="754" loop muted playsinline preload="none" role="img" aria-label="Animation of the design system's action panel component on the right side of the chart. The user clicks its tabs in the bottom right, from Needs attention to Messages to Notes."></video>
         </figure>
@@ -281,7 +291,7 @@
       <section class="case-section" id="nursing">
         <h2><span class="section-number">08</span>Translating to nursing</h2>
         <p>As the experience definition phase of documentation wrapped up, with a roadshow of my final demos across the VP level, I continued to work with developers on incremental implementation.</p>
-        <p>At the same time, the nursing product team reached out. They were starting to redesign forms-based charting, and asked for me specifically based on my reputation with the other documentation PMs! So I took on a new project, building a great collaboration with our nursing experts and revolutionizing the charting experience.</p>
+        <p>At the same time, the nursing product team reached out. They were starting to redesign forms-based charting and requested me for the project after seeing my documentation work. So I took on a second workstream, partnering closely with our nursing experts to redesign the charting experience.</p>
         <figure class="shot">
           <a href="clinical/charting-full.webp"><img src="clinical/charting.webp" loading="lazy" alt="The first screen of the forms-based charting experience."></a>
         </figure>

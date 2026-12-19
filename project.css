@@ -582,3 +582,32 @@
   .impact-headline { flex-direction: column; align-items: flex-start; gap: 6px; }
   .case-section .impact-number-label { text-align: left; max-width: none; }
 }
+
+/* patient portal: a roomier page overall (more air between sections,
+   paragraphs, takeaways, user goals and recordings) */
+.is-roomy-page .case-section + .case-section { margin-top: 136px; }
+.is-roomy-page .case-section > h2 + p { margin-top: 4px; }
+.is-roomy-page .case-section > p { margin-top: 20px; line-height: 1.7; }
+.is-roomy-page .case-section > .lead { margin-top: 48px; }
+.is-roomy-page .case-section > .lead + p { margin-top: 44px; }
+.is-roomy-page .case-section .user-goal { margin-top: 60px; margin-bottom: 12px; }
+.is-roomy-page .case-section .phases { margin-top: 40px; }
+.is-roomy-page .case-section .numbered { margin-top: 32px; }
+.is-roomy-page .split,
+.is-roomy-page .case-section > .motion,
+.is-roomy-page .stat-callout,
+.is-roomy-page .metrics { margin-top: 56px; }
+.is-roomy-page .case-section > .motion + p,
+.is-roomy-page .split + p,
+.is-roomy-page .stat-callout + p { margin-top: 48px; }
+.is-roomy-page .split-text > * + p { margin-top: 20px; }
+.is-roomy-page .split-text p { line-height: 1.7; }
+@media (max-width: 960px) {
+  .is-roomy-page .case-section + .case-section { margin-top: 96px; }
+  .is-roomy-page .case-section > .lead { margin-top: 36px; }
+  .is-roomy-page .case-section > .lead + p { margin-top: 32px; }
+  .is-roomy-page .split,
+  .is-roomy-page .case-section > .motion,
+  .is-roomy-page .stat-callout,
+  .is-roomy-page .metrics { margin-top: 40px; }
+}
