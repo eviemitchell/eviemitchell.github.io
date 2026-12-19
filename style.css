@@ -311,7 +311,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 .hero-drawing { display: none; }   /* only shown on phones */
 
-.hero-name { margin: 0; font-weight: 600; }
+.hero-name { margin: 0; font-size: inherit; line-height: inherit; font-weight: 600; }
 .hero-role { margin: 0; }
 .hero-greeting { margin: 28px 0 0; font-size: 22px; line-height: 1.5; text-wrap: pretty; }
 .hero-summary { margin: 14px 0 0; }

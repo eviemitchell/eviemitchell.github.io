@@ -337,13 +337,13 @@ document.querySelectorAll(ZOOMABLE).forEach(function (el) {
 });
 
 
-/* ---------- C2. SCREEN RECORDINGS (<video> inside a .shot) ----------
+/* ---------- C2. SCREEN RECORDINGS (<video> inside a .shot or .motion) ----------
    These used to be GIFs. They're short looping videos now (far smaller files),
    and like the old lazy GIFs they only download once you scroll near them.
    They play while on screen and pause once scrolled away.
    With "reduce motion" on, they stay on their first frame (the poster) until opened. */
 const reduceMotionSetting = window.matchMedia("(prefers-reduced-motion: reduce)");
-document.querySelectorAll(".shot video").forEach(function (video) {
+document.querySelectorAll(".shot video, .motion video").forEach(function (video) {
   if (reduceMotionSetting.matches || !("IntersectionObserver" in window)) {
     if (!reduceMotionSetting.matches) video.autoplay = true;
     return;
