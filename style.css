@@ -32,6 +32,32 @@
 
   /* type */
   --font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* type scale: every font-size on the site uses one of these.
+     Phones get smaller values from the block right below. */
+  --text-xs: 12px;        /* captions, labels, footer */
+  --text-sm: 16px;        /* meta, tags, nav, back link, sign-off */
+  --text-md: 18px;        /* body text, small headings */
+  --text-lg: 20px;        /* lead lines, questions, feature headings */
+  --text-xl: 24px;        /* titles, big metrics */
+  --text-display: 44px;   /* stat callouts */
+  --text-hero: 64px;      /* the one big impact number */
+
+  /* line heights */
+  --lh-tight: 1.1;        /* big numbers */
+  --lh-snug: 1.35;        /* headings, labels, captions */
+  --lh-body: 1.6;         /* paragraphs */
+  --lh-roomy: 1.7;        /* the extra-airy case study pages */
+}
+
+/* phones: the same steps, one size down */
+@media (max-width: 960px) {
+  :root {
+    --text-md: 16px;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-hero: 44px;
+  }
 }
 
 
@@ -46,8 +72,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--text-md);
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -95,7 +121,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
 
-.site-nav { display: flex; gap: 32px; font-size: 16px; }
+.site-nav { display: flex; gap: 32px; font-size: var(--text-sm); }
 
 
 /* ---------- PAGE LAYOUT (two columns on desktop) ---------- */
@@ -238,16 +264,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .bubble.is-thought::after, .bubble.is-unthinking::after { animation: none; }
 }
 
-.bubble-prefix { margin: 0; font-size: 15px; color: var(--muted); }
+.bubble-prefix { margin: 0; font-size: var(--text-sm); color: var(--muted); }
 /* while the bubble grows to fit a longer word, the word never pokes out past it */
 .bubble-text { overflow-x: clip; }
 
 .bubble-word {
   margin: 2px 0 0;
-  font-size: 28px;
+  font-size: var(--text-xl);
   white-space: nowrap;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: var(--lh-snug);
   letter-spacing: -0.01em;
   transition: opacity 0.15s ease, transform 0.3s cubic-bezier(.2, .9, .3, 1);
 }
@@ -313,13 +339,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .hero-name { margin: 0; font-size: inherit; line-height: inherit; font-weight: 600; }
 .hero-role { margin: 0; }
-.hero-greeting { margin: 28px 0 0; font-size: 22px; line-height: 1.5; text-wrap: pretty; }
+.hero-greeting { margin: 28px 0 0; font-size: var(--text-xl); line-height: var(--lh-body); text-wrap: pretty; }
 .hero-summary { margin: 14px 0 0; }
 
 
 /* ---------- WORK ---------- */
-.section-title { margin: 0; font-size: 30px; font-weight: 500; }
-.section-intro { margin: 4px 0 0; font-size: 20px; color: var(--muted); }
+.section-title { margin: 0; font-size: var(--text-xl); font-weight: 500; }
+.section-intro { margin: 4px 0 0; font-size: var(--text-lg); color: var(--muted); }
 .section-intro strong { color: var(--ink); font-weight: 600; }
 
 
@@ -327,9 +353,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .lead {
   margin-top: 36px;
   margin-bottom: 36px;
-  font-size: 20px;
+  font-size: var(--text-lg);
   font-weight: 600;
-  line-height: 1.6;
+  line-height: var(--lh-body);
   color: var(--ink);
 }
 
@@ -345,8 +371,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   padding: 18px 24px;
   border-radius: 24px 24px 24px 0;
   background: var(--bubble);
-  font-size: 19px;
-  line-height: 1.45;
+  font-size: var(--text-lg);
+  line-height: var(--lh-body);
 }
 
 .project-link { display: block; }
@@ -356,16 +382,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .cover { position: relative; }
 .cover img { width: 100%; height: auto; border-radius: 8px; }
 
-.project-meta { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+.project-meta { margin: 18px 0 0; font-size: var(--text-sm); color: var(--muted); }
 .project-title {
   margin: 4px 0 0;
-  font-size: 23px;
+  font-size: var(--text-xl);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--lh-snug);
   text-wrap: pretty;
   transition: color 0.15s;
 }
-.project-tags { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.project-tags { margin: 8px 0 0; font-size: var(--text-sm); color: var(--muted); }
 
 /* the result, framed like a quote */
 .result {
@@ -373,10 +399,10 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   padding: 2px 0 2px 16px;
   border-left: 2px solid var(--ink);
 }
-.result p { margin: 0; font-size: 17px; line-height: 1.5; }
-.result .result-label { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.result p { margin: 0; font-size: var(--text-md); line-height: var(--lh-body); }
+.result .result-label { margin-top: 2px; font-size: var(--text-xs); color: var(--muted); }
 
-.read-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-size: 15px; }
+.read-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-size: var(--text-sm); }
 
 
 /* ---------- CLICK BURSTS ----------
@@ -406,7 +432,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 /* ---------- EARLIER WORK ---------- */
 .earlier { margin-top: 140px; }
-.earlier h2 { margin: 0 0 10px; font-size: 16px; font-weight: 500; color: var(--muted); }
+.earlier h2 { margin: 0 0 10px; font-size: var(--text-sm); font-weight: 500; color: var(--muted); }
 .earlier-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .earlier-list a {
   display: flex;
@@ -420,7 +446,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 /* ---------- ABOUT ---------- */
 .about { margin-top: 140px; min-height: 500px; }
-.about-text { margin: 14px 0 0; font-size: 19px; text-wrap: pretty; }
+.about-text { margin: 14px 0 0; font-size: var(--text-lg); text-wrap: pretty; }
 
 .pic-set {
   display: flex;
@@ -437,12 +463,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .pic img { display: block; width: 100%; height: auto; }
 /* a set with just one item (like the photo strip) sits in the middle */
 .pic-set:has(> :only-child) { justify-content: center; }
-.pic figcaption { font-size: 13px; line-height: 1.4; }
+.pic figcaption { font-size: var(--text-xs); line-height: var(--lh-snug); }
 
 /* phones: slightly tighter */
 @media (max-width: 960px) {
   .pic-set { gap: 10px; }
-  .pic figcaption { font-size: 12px; }
 }
 
 /* ---------- OPTION 2: PRINTS + PHOTO STRIP ----------
@@ -488,7 +513,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .photos-print .pic:hover { transform: none; }
 }
 
-.signoff { margin: 36px 0 0; }
+.signoff { margin: 36px 0 0; font-size: var(--text-sm); }
 
 
 /* ---------- EXTRA SPACE (one-off fixes) ----------
@@ -507,7 +532,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   margin-top: 64px;
   padding: 16px 0 80px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -529,8 +554,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   box-shadow:
     0 2px 3px rgb(28 28 26 / 0.10),
     0 12px 18px -6px rgb(28 28 26 / 0.18);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: var(--text-xs);
+  line-height: var(--lh-snug);
   color: var(--ink);
   opacity: 0;
   transform: translateY(6px);
@@ -551,10 +576,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
    ============================================================= */
 @media (max-width: 960px) {
   :root { --header: 56px; }
-  body { font-size: 16px; }
 
   .header-inner { height: var(--header); padding: 0 var(--side-padding); }
-  .site-nav { gap: 16px; font-size: 15px; }
+  .site-nav { gap: 16px; }
   .site-nav a, .logo { min-height: 44px; display: inline-flex; align-items: center; }
   .logo { white-space: nowrap; }   /* keep "evie mitchell" on one line */
 
@@ -610,8 +634,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
   .pen-sparkle-mobile { display: block; left: 30px; top: 2px; width: 20px; height: 20px; }
   .bubble-text { flex-grow: 1; padding: 8px 16px 10px; border-radius: 18px; background: var(--bubble); }
-  .bubble-prefix { font-size: 13px; }
-  .bubble-word { font-size: 21px; margin: 0; }
+  .bubble-word { margin: 0; }
 
   .hero {
     min-height: calc(100vh - var(--header) - 84px);
@@ -625,27 +648,20 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
     .hero-drawing { width: min(100%, 440px, calc(50svh * 190 / 278)); }
   }
   .hero-drawing img { width: 100%; height: auto; aspect-ratio: 190 / 278; }
-  .hero-greeting { font-size: 19px; margin-top: 20px; }
+  .hero-greeting { margin-top: 20px; }
 
   .work { padding-top: 0; }
-  .section-title { font-size: 24px; }
-  .section-intro { font-size: 17px; }
 
   .project { margin-top: 88px; }
-  .question { font-size: 16px; padding: 14px 18px; }
-  .project-meta, .project-tags { font-size: 13px; }
-  .project-title { font-size: 19px; }
-  .result p { font-size: 15px; }
-  .result .result-label { font-size: 12px; }
+  .question { padding: 14px 18px; }
 
   .earlier, .about { margin-top: 80px; }
   .earlier-list .earlier-desc { display: none; }
   .about { min-height: 0; }
-  .about-text { font-size: 17px; }
 
   /* smaller frames on phones */
   .photo { padding: 5px 5px 22px; }
-  .photo figcaption { bottom: 4px; font-size: 11px; }
+  .photo figcaption { bottom: 4px; }
 }
 
 
@@ -659,7 +675,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 /* small phones: tighten the top bar so the logo and all four links fit on one line */
 @media (max-width: 400px) {
   .logo { gap: 6px; }
-  .site-nav { gap: 10px; font-size: 14px; }
+  .site-nav { gap: 10px; }
 }
 @media (max-width: 350px) {
   .site-nav { gap: 7px; }
@@ -688,16 +704,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 
 .metric-number {
   display: block;
-  font-size: 26px;
+  font-size: var(--text-xl);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: var(--lh-tight);
   letter-spacing: -0.01em;
 }
 .metric-label {
   display: block;
   margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: var(--text-xs);
+  line-height: var(--lh-snug);
   color: var(--muted);
 }
 
@@ -706,8 +722,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   .metrics { flex-wrap: wrap; gap: 16px 18px; margin-top: 18px; }
   .metrics li, .metrics li:last-child { flex: 1 1 40%; padding: 0; border-left: 0; }
   .metrics li:first-child { flex-basis: 100%; }
-  .metrics li:not(:first-child) .metric-number { font-size: 22px; }
-  .metric-label { margin-top: 4px; font-size: 13px; }
+  .metric-label { margin-top: 4px; }
 }
 
 
@@ -817,7 +832,7 @@ html:has(.viewer[open]) { overflow: hidden; }   /* the page stays put behind it 
 .viewer-close:hover { background: var(--bubble); }
 .viewer-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.viewer-caption { margin: 0 0 24px; padding: 0 24px; font-size: 15px; text-align: center; color: #FFFFFF; }
+.viewer-caption { margin: 0 0 24px; padding: 0 24px; font-size: var(--text-sm); text-align: center; color: #FFFFFF; }
 
 /* phones: the image fills the width, so the × sits just below its bottom-right corner */
 @media (max-width: 600px) {

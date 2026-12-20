@@ -26,12 +26,12 @@
 
 /* ---------- TOP OF THE PAGE ---------- */
 /* padding keeps it an easy tap target, while its underline stays right under the words */
-.back-link { display: inline-block; padding: 11px 0; background-origin: content-box; margin-top: 48px; font-size: 15px; color: var(--muted); }
+.back-link { display: inline-block; padding: 11px 0; background-origin: content-box; margin-top: 48px; font-size: var(--text-sm); color: var(--muted); }
 .case h1 {
   margin: 6px 0 0;
-  font-size: 32px;
+  font-size: var(--text-xl);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: var(--lh-snug);
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
@@ -41,12 +41,12 @@
   grid-template-columns: 96px minmax(0, 1fr);
   gap: 6px 16px;
   margin: 28px 0 0;
-  font-size: 15px;
+  font-size: var(--text-sm);
 }
 .project-facts dt { color: var(--muted); }
 .project-facts dd { margin: 0; }
 
-.nda { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.nda { margin: 12px 0 0; font-size: var(--text-xs); color: var(--muted); }
 
 
 /* ---------- IMAGES ---------- */
@@ -124,7 +124,7 @@
   }
   /* image first: image | text */
   .split:has(> .shot:first-child) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .case-section .split .lead { margin: 0; font-size: 20px;   font-weight: 600; }
+  .case-section .split .lead { margin: 0; font-size: var(--text-lg);   font-weight: 600; }
   .split .shot { margin: 0; }
 }
 
@@ -137,7 +137,7 @@
 
 .case-section h2 {
   margin: 0 0 14px;
-  font-size: 18px;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: -0.005em;
 }
@@ -150,14 +150,14 @@
    the same room above and below, so it sits centered between two paragraphs */
 .case-section .lead {
   margin-top: 32px;
-  font-size: 20px;
+  font-size: var(--text-lg);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: var(--lh-body);
   color: var(--ink);
 }
 .case-section .lead + p { margin-top: 32px; }
 
-.sources a { color: var(--muted); font-size: 14px; }
+.sources a { color: var(--muted); font-size: var(--text-xs); }
 
 /* "how might we" and user goals: same box as the home page questions */
 .case-section .case-question,
@@ -167,12 +167,12 @@
   padding: 20px 24px;
   border-radius: 24px 24px 24px 0;
   background: var(--bubble);
-  font-size: 19px;
-  line-height: 1.45;
+  font-size: var(--text-lg);
+  line-height: var(--lh-body);
   color: var(--ink);
 }
-.case-section .user-goal { margin-top: 44px; padding: 26px 30px; font-size: 20px; }   /* font-size matches .lead */
-.user-goal-label { display: block; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
+.case-section .user-goal { margin-top: 44px; padding: 26px 30px; font-size: var(--text-lg); }   /* font-size matches .lead */
+.user-goal-label { display: block; margin-bottom: 4px; font-size: var(--text-xs); color: var(--muted); }
 
 
 /* ---------- 8 VS 5 HOURS CHART ---------- */
@@ -182,13 +182,13 @@
   grid-template-columns: 190px minmax(0, 1fr) 54px;
   gap: 10px 14px;
   align-items: center;
-  font-size: 15px;
+  font-size: var(--text-sm);
 }
 .hours-rows .label { color: var(--muted); }
 .hours-bar { height: 10px; border-radius: 5px; background: var(--ink); transform-origin: left; }
 .hours-bar.is-documenting { width: 62.5%; background: var(--accent); }
 .chart-caption,
-.case-section .chart-caption { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.case-section .chart-caption { margin: 12px 0 0; font-size: var(--text-xs); color: var(--muted); }
 
 
 /* ---------- NOTE BLOAT CHART ----------
@@ -201,7 +201,7 @@
   grid-template-columns: 44px minmax(0, 1fr) 84px;
   gap: 12px 14px;
   align-items: center;
-  font-size: 15px;
+  font-size: var(--text-sm);
 }
 .bloat-rows .label { color: var(--muted); }
 .bloat-rows .value { text-align: right; }
@@ -232,9 +232,9 @@
 }
 .case-section .impact-number {
   margin: 0;
-  font-size: 64px;
+  font-size: var(--text-hero);
   font-weight: 600;
-  line-height: 1;
+  line-height: var(--lh-tight);
   letter-spacing: -0.02em;
   white-space: nowrap;
   color: var(--ink);
@@ -243,9 +243,9 @@
 .case-section .impact-number-label {
   margin: 0;
   max-width: 240px;
-  font-size: 22px;
+  font-size: var(--text-xl);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: var(--lh-snug);
   text-align: right;
   text-wrap: balance;
   color: var(--ink);
@@ -254,18 +254,18 @@
 .impact-rows { border-bottom: 1px solid var(--line); }
 .impact-row {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) minmax(84px, auto);   /* the number column grows to fit */
+  grid-template-columns: 176px minmax(0, 1fr) minmax(84px, auto);   /* the number column grows to fit */
   gap: 18px;
   align-items: center;
   padding: 16px 0;
   border-top: 1px solid var(--line);
 }
 .case-section .impact-row p { margin: 0; }
-.case-section .impact-row-label { font-weight: 600; line-height: 1.35; color: var(--ink); }
-.impact-row-label small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.case-section .impact-row-label { font-weight: 600; line-height: var(--lh-snug); color: var(--ink); }
+.impact-row-label small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
 .case-section .impact-change {
   text-align: right;
-  font-size: 24px;
+  font-size: var(--text-xl);
   font-weight: 600;
   white-space: nowrap;
   color: var(--accent);
@@ -293,7 +293,7 @@
 .legend-swatch.is-before { background: #D8D6CF; }
 .legend-swatch.is-after { background: var(--accent); margin-left: 12px; }
 
-.impact-point h3 { margin: 40px 0 0; font-size: 17px; font-weight: 600; }
+.impact-point h3 { margin: 40px 0 0; font-size: var(--text-md); font-weight: 600; }
 
 
 /* ---------- PLAY THE CHARTS WHEN THEY SCROLL INTO VIEW ----------
@@ -323,14 +323,14 @@
 
 
 /* ---------- BOTTOM OF THE PAGE ---------- */
-.more-work { position: relative; margin-top: 96px; padding-top: 18px; font-size: 15px; }
+.more-work { position: relative; margin-top: 96px; padding-top: 18px; font-size: var(--text-sm); }
 .more-work::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); transform-origin: left; }
 .more-work p { margin: 0 0 8px; color: var(--muted); }
 .more-work ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 .case-signoff { display: flex; align-items: flex-end; gap: 16px; margin-top: 64px; }
 .case-signoff img { width: 84px; height: auto; flex-shrink: 0; }
-.case-signoff p { margin: 0 0 8px; font-size: 15px; }
+.case-signoff p { margin: 0 0 8px; font-size: var(--text-sm); }
 
 
 /* =============================================================
@@ -354,12 +354,12 @@
 .case-section .stat-callout-number {
   flex-shrink: 0;
   margin: 0;
-  font-size: 44px;
+  font-size: var(--text-display);
   font-weight: 600;
-  line-height: 1;
+  line-height: var(--lh-tight);
   color: var(--accent);
 }
-.case-section .stat-callout-text { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.case-section .stat-callout-text { margin: 0; font-size: var(--text-md); line-height: var(--lh-body); color: var(--ink); }
 
 /* timeline bar: each phase's length is set with style="--length: 6" */
 .phases { margin: 28px 0 0; }
@@ -367,8 +367,8 @@
 .phase { flex: var(--length, 1) 1 0; min-width: 0; }
 .phase-bar { display: block; height: 14px; border-radius: 7px; background: var(--accent); transform-origin: left; }
 .phase:nth-child(even) .phase-bar { background: #B7A9EC; }   /* lighter purple, to tell phases apart */
-.phase-label { display: block; margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-.phase-label strong { display: block; font-size: 16px; font-weight: 600; color: var(--ink); }
+.phase-label { display: block; margin-top: 10px; font-size: var(--text-xs); line-height: var(--lh-snug); color: var(--muted); }
+.phase-label strong { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
 /* the finish line: a sparkle and a label */
 .phase-marker { flex: 0 0 128px; display: flex; flex-direction: column; align-items: flex-start; }
 .phase-marker svg { width: 16px; height: 16px; margin-top: -1px; fill: var(--accent); }
@@ -408,16 +408,15 @@
 .log-entry { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 0; }
 .log-entry::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .log-entry span { display: block; height: 6px; border-radius: 3px; background: #D5CDEF; }
-.case-section .converge-caption { margin: 10px 0 0; font-size: 14px; line-height: 1.4; text-align: center; color: var(--muted); }
 
 /* text beside an image in a split: a heading and paragraph */
 .split-text > :first-child { margin-top: 0; }
-.split-text h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.split-text h3 { margin: 0; font-size: var(--text-lg); font-weight: 600; line-height: var(--lh-snug); }
 
 /* an image stacked above a heading and paragraph */
 .feature { margin-top: 56px; }
 .feature .shot { margin-top: 0; }
-.feature h3 { margin: 24px 0 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.feature h3 { margin: 24px 0 0; font-size: var(--text-lg); font-weight: 600; line-height: var(--lh-snug); }
 .case-section .feature h3 + p { margin-top: 8px; }
 
 /* an embedded Figma prototype. Add class="is-phone" for a taller, phone-shaped frame */
@@ -426,7 +425,7 @@
 .prototype.is-phone iframe { aspect-ratio: 4 / 5; }
 
 /* small headings inside a section, like "Why we didn't ship it" */
-.case-section h3.subhead { margin: 56px 0 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.case-section h3.subhead { margin: 56px 0 0; font-size: var(--text-md); font-weight: 600; color: var(--ink); }
 .case-section h3.subhead + p { margin-top: 8px; }
 
 /* roomier sections (Capturing the internal, Model exploration):
@@ -447,7 +446,7 @@
   margin-top: 20px;
   padding: 2px 0 2px 16px;
   border-left: 2px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -498,8 +497,7 @@
    ============================================================= */
 @media (max-width: 960px) {
   .back-link { margin-top: 12px; }
-  .case h1 { font-size: 25px; }
-  .project-facts { grid-template-columns: 86px minmax(0, 1fr); font-size: 14px; }
+  .project-facts { grid-template-columns: 86px minmax(0, 1fr); }
 
   .shot-cover { margin-top: 28px; }
   .shot-pair { grid-template-columns: 1fr; }
@@ -507,35 +505,26 @@
   .case-body { margin-top: 56px; }
   .case-section + .case-section { margin-top: 64px; }
   .section-divider { margin: 88px 0; }
-  .case-section h2 { font-size: 17px; }
-  .case-section .lead { font-size: 18px; }
-  .case-section .case-question { font-size: 17px; padding: 16px 18px; }
-  .case-section .user-goal { margin-top: 36px; font-size: 18px; padding: 20px 22px; }
+  .case-section .case-question { padding: 16px 18px; }
+  .case-section .user-goal { margin-top: 36px; padding: 20px 22px; }
 
   .hours-rows { grid-template-columns: 120px minmax(0, 1fr) 50px; }
 
   .impact-headline { padding: 22px 20px; gap: 16px; }
-  .case-section .impact-number { font-size: 44px; }
   .impact-sparkle { width: 24px; height: 24px; vertical-align: 6px; }
-  .case-section .impact-number-label { font-size: 17px; }
 
   /* bars go under their label on phones */
   .impact-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
   .impact-row .impact-bars { grid-column: 1 / -1; grid-row: 2; }
-  .case-section .impact-change { font-size: 22px; }
   .impact-row-clock { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; }
   .impact-row-clock .clock { grid-row: 1 / 3; }
 
   .stat-callout { gap: 14px; }
-  .case-section .stat-callout-number { font-size: 34px; }
-  .case-section .stat-callout-text { font-size: 15px; }
   .phase-marker { flex-basis: 76px; }
-  .phase-label { font-size: 13px; }
-  .phase-label strong { font-size: 14px; }
   .converge { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
   .converge-arrow { transform: rotate(90deg); }
   .converge > div { width: 100%; max-width: 280px; }
-  .case-section .impact-row-clock .impact-change { grid-column: 2; text-align: left; font-size: 20px; }
+  .case-section .impact-row-clock .impact-change { grid-column: 2; text-align: left; }
   .clock { width: 52px; height: 52px; }
 }
 
@@ -587,7 +576,7 @@
    paragraphs, takeaways, user goals and recordings) */
 .is-roomy-page .case-section + .case-section { margin-top: 136px; }
 .is-roomy-page .case-section > h2 + p { margin-top: 4px; }
-.is-roomy-page .case-section > p { margin-top: 20px; line-height: 1.7; }
+.is-roomy-page .case-section > p { margin-top: 20px; line-height: var(--lh-roomy); }
 .is-roomy-page .case-section > .lead { margin-top: 48px; }
 .is-roomy-page .case-section > .lead + p { margin-top: 44px; }
 .is-roomy-page .case-section .user-goal { margin-top: 60px; margin-bottom: 12px; }
@@ -601,7 +590,7 @@
 .is-roomy-page .split + p,
 .is-roomy-page .stat-callout + p { margin-top: 48px; }
 .is-roomy-page .split-text > * + p { margin-top: 20px; }
-.is-roomy-page .split-text p { line-height: 1.7; }
+.is-roomy-page .split-text p { line-height: var(--lh-roomy); }
 @media (max-width: 960px) {
   .is-roomy-page .case-section + .case-section { margin-top: 96px; }
   .is-roomy-page .case-section > .lead { margin-top: 36px; }
